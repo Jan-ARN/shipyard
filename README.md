@@ -6,7 +6,7 @@
 
 A Claude Code plugin for planning and building personal tools
 
-**12 skills · 3 agents · 3 rules · 3 project profiles**
+**13 skills · 6 agents · 3 rules · 3 project profiles**
 
 </div>
 
@@ -14,6 +14,7 @@ A Claude Code plugin for planning and building personal tools
 
 ## How a tool gets built
 
+0. **`/brainstorm-ideas`** when there is no idea yet: five small teams hunt the web for real unmet needs and new possibilities, invent standalone products from them, and only the ones that do not exist yet come back as idea cards.
 1. **`/plan-new-tool`** takes a rough idea to an agreed `SPEC.md`: `/find-existing-tools`, a first `/idea-council`, `/grill-me`, `/threat-model`, `/fix-names`, then a second council round on the draft spec.
 2. **`/create-project`** sets up git, CI with pinned actions, one check command, CSP and a short CLAUDE.md. Profiles: web-app, local-tool, mac-app.
 3. **Build** in a fresh session from the spec. It never stops to ask: open choices go to `QUESTIONS.md` with what it picked and why.
@@ -44,6 +45,9 @@ Optional, outside the repo: `${XDG_CONFIG_HOME:-~/.config}/shipyard/config`, one
 EXCLUDE_ORIGIN=github\.com[:/]my-employer/
 # Where your projects live (default: the parent of the current directory)
 PROJECTS_DIR=~/code
+# Optional: GitHub org and issue repo whose titles idea-scout skims for work themes
+WORK_GH_OWNER=my-employer
+WORK_ISSUES_REPO=my-employer/tasks
 # Optional: an existing project per create-project profile to copy patterns from
 REFERENCE_WEB_APP=~/code/my-web-app
 REFERENCE_LOCAL_TOOL=~/code/my-local-tool
@@ -53,7 +57,7 @@ REFERENCE_MAC_APP=~/code/my-mac-app
 ## Layout
 
 - `skills/`: one folder per skill
-- `agents/`: council member, spec checker, less-code reviewer
+- `agents/`: council member, spec checker, less-code reviewer, idea scout, maker and shaper
 - `hooks/`: rule loader and the excluded-repo guard
 - `rules/`, `templates/`: always-on rules; SPEC, ADR, CLAUDE.md, features.json, QUESTIONS
 

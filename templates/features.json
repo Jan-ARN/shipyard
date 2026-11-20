@@ -1,0 +1,10 @@
+{
+  "features": [
+    {
+      "id": "<kebab-case-id>",
+      "description": "<What a user can do when this works.>",
+      "acceptance": ["<observable check from SPEC.md>"],
+      "status": "failing"
+    }
+  ]
+}

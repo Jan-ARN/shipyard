@@ -1,0 +1,6 @@
+{
+  "name": "shipyard",
+  "description": "shipyard, a harness for building personal tools",
+  "owner": { "name": "Jan-ARN" },
+  "plugins": [{ "name": "shipyard", "source": "./" }]
+}

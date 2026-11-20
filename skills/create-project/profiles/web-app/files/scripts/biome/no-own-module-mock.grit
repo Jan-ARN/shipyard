@@ -1,0 +1,6 @@
+language js
+
+`vi.mock($path, $_)` as $hit where {
+  $path <: r"[\"'`]\..*",
+  register_diagnostic(span=$hit, message="Do not mock our own modules. Run the real code; mock only boundaries such as fetch, WebSocket or storage.")
+}

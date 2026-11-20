@@ -1,0 +1,5 @@
+language js
+
+or { `$_.toBeDefined()` as $hit, `$_.toBeTruthy()` as $hit, `$_.toBeFalsy()` as $hit } where {
+  register_diagnostic(span=$hit, message="Assert the concrete value the requirement gives, not that something exists or is truthy.")
+}

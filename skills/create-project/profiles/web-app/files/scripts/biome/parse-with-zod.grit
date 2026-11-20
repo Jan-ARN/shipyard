@@ -1,0 +1,9 @@
+language js
+
+or {
+  `JSON.parse($_) as $_` as $hit,
+  `$_.first<$_>($_)` as $hit,
+  `$_.all<$_>($_)` as $hit
+} where {
+  register_diagnostic(span=$hit, message="Parse stored and external data with a zod schema instead of a type assertion.")
+}

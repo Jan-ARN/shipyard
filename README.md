@@ -1,3 +1,5 @@
+<img width="100%" src="assets/banner.svg" alt="shipyard: plan hard, build quietly, ship small"/>
+
 <div align="center">
 
 ### Plan hard, build quietly, ship small.
@@ -58,3 +60,5 @@ REFERENCE_MAC_APP=~/code/my-mac-app
 ## Credits
 
 Turning a repeated correction into a lint rule, and parts of the overall approach, are inspired by Lauren Tan's (poteto) [pstack](https://github.com/cursor/plugins/tree/main/pstack).
+
+<img width="100%" src="assets/footer.svg" alt="The slipway is empty. The ship is afloat."/>

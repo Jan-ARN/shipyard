@@ -24,7 +24,13 @@ Work in a folder `<PROJECTS_DIR>/<tool-name>/` (`PROJECTS_DIR` in `${XDG_CONFIG_
 8. **Second council.** Run `idea-council` in spec mode on the draft. This round sees the user's answers, so it judges the real plan, not the rough idea. Apply what survives: cut scope, close gaps, add checks. If it reopens a question only the user can answer, ask it with `grill-me`, then update the draft. If the verdict flips to kill, say so plainly.
 9. **Agree.** Record every real choice between alternatives as an ADR from `templates/ADR.md` in `docs/adr/`. Show the user the spec with a short list of what the second council changed, and wait for "agreed".
 10. **Scaffold.** Only after the user said "agreed" in step 9: planning ends here and building starts. Run `create-project` with the profile the spec chose. Never run it earlier.
-11. **Hand off.** Fill `features.json` from the acceptance checks, all `failing`. Tell the user the build can start in a fresh session with: "Build from SPEC.md, one feature at a time, pstack poteto-mode. A feature is done when /check-against-spec passes it; run /less-code and /remove-slop-comments before each commit." The build session follows the autonomy rule: no questions, choices go to `QUESTIONS.md`.
+11. **Hand off.** Fill `features.json` from the acceptance checks, all `failing`. Give the user the line to paste into a fresh session in the new repo, with the project's real check command filled in:
+
+    ```
+    /goal Build from SPEC.md, one feature at a time, with pstack poteto-mode. Done when: the latest /check-against-spec report in this session marks every feature in features.json as passing, `<check command>` passes in this session, /less-code and /remove-slop-comments ran on the final change, and every choice made without the user is listed in QUESTIONS.md.
+    ```
+
+    `/goal` makes Claude Code itself refuse to stop until a judge model sees that condition met. The judge reads only the conversation, so the condition names reports and command runs that appear in the session, not "it works". The build session follows the autonomy rule: no questions, choices go to `QUESTIONS.md`.
 
 ## Rules
 

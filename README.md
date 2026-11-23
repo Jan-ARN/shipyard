@@ -60,6 +60,7 @@ REFERENCE_MAC_APP=~/code/my-mac-app
 - `agents/`: council member, spec checker, less-code reviewer, idea scout, maker and shaper
 - `hooks/`: rule loader and the excluded-repo guard
 - `rules/`, `templates/`: always-on rules; SPEC, ADR, CLAUDE.md, features.json, QUESTIONS
+- `evals/`: one case per behaviour that must not regress. `evals/run.sh --tag fast` after changing a skill (about $1), `evals/run.sh` for the whole suite including the web and council cases
 
 ## Credits
 

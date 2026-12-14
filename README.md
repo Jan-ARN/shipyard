@@ -38,20 +38,24 @@ Update with `/plugin marketplace update shipyard`, then `/reload-plugins`.
 
 ## Config
 
-Optional, outside the repo: `${XDG_CONFIG_HOME:-~/.config}/shipyard/config`, one `KEY=value` per line, `#` for comments. Without it nothing is excluded.
+The config file is optional. Without it, shipyard runs in every repo, new projects go in the parent of the current directory, and the idea scout and `/create-project` skip the work and reference-project steps.
+
+It lives at `${XDG_CONFIG_HOME:-~/.config}/shipyard/config`, outside any repo. Each line is `KEY=value`. Lines starting with `#` and lines without `=` are ignored, and spaces around the key and value are trimmed. Write comments on their own line: a `#` after a value becomes part of the value.
+
+| Key | What it does | Default |
+|---|---|---|
+| `EXCLUDE_ORIGIN` | A Python regex, matched case-insensitively against the repo's `git remote get-url origin`. In a matching repo, no rules load and `/plan-new-tool`, `/create-project` and `/upgrade-old-project` are blocked. The idea scout in `/brainstorm-ideas` also skips matching repos. Use it for work repos. Repeat the line for more patterns. | No repo is excluded |
+| `PROJECTS_DIR` | Folder where `/plan-new-tool` and `/create-project` create new projects, and where the idea scout looks for your existing ones. | The parent of the current directory |
+| `WORK_GH_OWNER` | GitHub owner whose PRs by you the idea scout skims (titles only) for themes. | Not searched |
+| `WORK_ISSUES_REPO` | `owner/repo` whose issues assigned to you the idea scout skims (titles only). | Not searched |
+| `REFERENCE_WEB_APP`, `REFERENCE_LOCAL_TOOL`, `REFERENCE_MAC_APP` | An existing project that `/create-project` reads for patterns when it scaffolds that profile. | No reference project |
 
 ```
-# Origin URL regex (case-insensitive) for repos where shipyard stays out; may repeat
-EXCLUDE_ORIGIN=github\.com[:/]my-employer/
-# Where your projects live (default: the parent of the current directory)
+# Keep shipyard out of my employer's repos
+EXCLUDE_ORIGIN=github\.com[:/]acme-corp/
 PROJECTS_DIR=~/code
-# Optional: GitHub org and issue repo whose titles idea-scout skims for work themes
-WORK_GH_OWNER=my-employer
-WORK_ISSUES_REPO=my-employer/tasks
-# Optional: an existing project per create-project profile to copy patterns from
-REFERENCE_WEB_APP=~/code/my-web-app
-REFERENCE_LOCAL_TOOL=~/code/my-local-tool
-REFERENCE_MAC_APP=~/code/my-mac-app
+WORK_GH_OWNER=acme-corp
+REFERENCE_WEB_APP=~/code/recipe-box
 ```
 
 ## Layout

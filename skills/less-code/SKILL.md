@@ -1,6 +1,6 @@
 ---
 name: less-code
-description: Review a change for code that should not exist or should be shaped differently - over-engineering, needless abstraction, reinvented helpers, dead options, vague names, and also the opposite - tangled functions that need splitting. Proposes the smaller or clearer version and applies it only where it stays correct. Use after writing or before committing a change, when the user says "too complex", "simplify", "less code", "is this over-engineered", "clean this up", "make it lean", or runs /less-code. For comments use remove-slop-comments; for bugs use pr-review or code-review.
+description: Review a change for code that should not exist or should be shaped differently - over-engineering, needless abstraction, reinvented helpers, dead options, vague names, and also the opposite - tangled functions that need splitting. Proposes the smaller or clearer version and applies it only where it stays correct. Use on a finished feature or branch before committing it, when the user says "too complex", "less code", "is this over-engineered", "clean this up", "make it lean", or runs /less-code. For comments use remove-slop-comments; for bugs use pr-review or code-review.
 argument-hint: "[file, folder or PR; default: the current branch's change]"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: idea-council
-description: Put an idea, plan or decision in front of a council of independent agents who each research it from one real angle (web and code), try to refute each other, and give the user a blunt verdict - kill, shrink or build - with the dissent kept, not averaged away. Built to not simply agree with the user. Use when the user says "council this", "brainstorm", "tear this apart", "be honest", "is this idea any good", "should I build", "pressure-test", or when plan-new-tool reaches its council step.
+description: Put an idea, plan or decision in front of a council of independent agents who each research it from one real angle (web and code), try to refute each other, and give the user a blunt verdict - kill, shrink or build - with the dissent kept, not averaged away. Built to not simply agree with the user. Use when the user says "council this", "tear this apart", "be honest", "is this idea any good", "should I build", "pressure-test", or when plan-new-tool reaches its council step.
 argument-hint: "<idea, plan or decision>"
 ---
 

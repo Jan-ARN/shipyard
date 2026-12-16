@@ -1,6 +1,6 @@
 ---
 name: remove-slop-comments
-description: Check every comment in the current change and delete the ones that do not earn their place - AI slop that restates code, labels sections, narrates steps or describes the change. Renames or extracts code so the comment becomes unnecessary. Use before committing a change that adds or edits code, after writing code with comments, or when the user asks to clean up or check comments, or runs /remove-slop-comments.
+description: Check every comment in the current change and delete the ones that do not earn their place - AI slop that restates code, labels sections, narrates steps or describes the change. Renames or extracts code so the comment becomes unnecessary. Use on a finished feature or branch before committing it, or when the user asks to clean up or check comments, or runs /remove-slop-comments.
 argument-hint: "[file or folder]"
 ---
 

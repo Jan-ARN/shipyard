@@ -33,7 +33,7 @@ Work in a folder `<PROJECTS_DIR>/<tool-name>/` (`PROJECTS_DIR` in `${XDG_CONFIG_
 11. **Hand off.** Fill `features.json` from the acceptance checks, all `failing`. Give the user the line to paste into a fresh session in the new repo, with the project's real check command filled in:
 
     ```
-    /goal Build from SPEC.md, one feature at a time, with the build-from-spec skill. Done when: the latest /check-against-spec report in this session marks every feature in features.json as passing, `<check command>` passes in this session, /less-code and /remove-slop-comments ran on the final change, and the session ends by printing QUESTIONS.md in full and every test file the build deleted or changed, each with its reason.
+    /goal Build from SPEC.md, one feature at a time, with the build-from-spec skill. Done when: the latest /check-against-spec report in this session marks every feature in features.json as passing, `<check>` passes in this session, /less-code and /remove-slop-comments ran on the final change, and the session ends by printing QUESTIONS.md in full and every test file the build deleted or changed, each with its reason.
     ```
 
     `/goal` makes Claude Code itself refuse to stop until a judge model sees that condition met. The judge reads only the conversation, so the condition names reports, command runs and printed files that appear in the session, not "it works" or the contents of a file nobody printed. The build session follows the autonomy rule: no questions, choices go to `QUESTIONS.md`.

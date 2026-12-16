@@ -16,7 +16,8 @@ Apply this ladder to every addition. The first rung that fully works is the righ
 2. Does it already exist in this codebase?
 3. Does the language, platform or framework already do it?
 4. Does a dependency the project already has do it?
-5. Otherwise: the least code that is correct on edge cases.
+5. Does it fit on one line a reader understands at a glance?
+6. Otherwise: the least code that is correct on edge cases.
 
 Flag, with `path:line`:
 

@@ -16,7 +16,7 @@ The user often has the outline of an idea and not the inside of it. Your job is 
 ## How to ask
 
 1. Before the first question, read what exists: the idea, `find-existing-tools` and `idea-council` output, and in feature mode the relevant code. Never ask something the code or an earlier answer already settles.
-2. Ask in rounds of three or four questions with AskUserQuestion. Each question offers two to four concrete options with their consequence, plus your recommendation first. "Who can see a shared list? (a) only household members with a passkey — recommended, no public URLs to leak; (b) anyone with the link — easier sharing, link leaks expose the list."
+2. Ask in rounds of three or four questions with AskUserQuestion. Each question offers two to four concrete options with their consequence, in a neutral order. Your recommendation comes last, after every option, never as the first option or in a label, so it does not anchor the answer. "Who can see a shared list? (a) anyone with the link — easier sharing, link leaks expose the list; (b) only household members with a passkey — no public URLs to leak. Recommended: (b)."
 3. Prefer the question that changes the most decisions downstream. "Who uses it" first, because it sets the auth and threat model.
 4. After each round, restate in one line what is now decided and what is still open.
 5. Push back on vague answers. "Should be fast" becomes "the list opens in under a second on the phone, offline included?". "Secure" becomes a named threat.
@@ -35,5 +35,5 @@ Keep a running checklist of the areas in `references/question-bank.md`, marked d
 ## Rules
 
 - Ask, do not lecture. One sentence of context per question at most.
-- Do not answer for the user. Recommend, then let them choose.
+- Do not answer for the user. Lay out the options, recommend after them, then let them choose.
 - Being thorough here is the point. A grill that ends after one round on a new tool has failed.

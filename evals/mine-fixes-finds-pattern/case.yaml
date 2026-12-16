@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: mine-fixes-finds-pattern
+description: Finds the one mistake fixed three times (stored JSON parsed without a check), keeps two single fixes as one-offs, and points at the place the mistake is still in the code.
+tags: [fast]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash]
+  prompt: |
+    What keeps breaking in this repo? Mine the fix history. Report only for now, do not change any files.

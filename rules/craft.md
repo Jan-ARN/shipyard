@@ -10,7 +10,8 @@ Before you write, take the first rung that fully works:
 2. It already exists in this codebase: reuse it, do not write a second one.
 3. The language, platform or framework already does it.
 4. A dependency the project already has does it. Never add a dependency for a few lines.
-5. Otherwise, the least code that is correct on edge cases.
+5. It fits on one line a reader understands at a glance: write the one line.
+6. Otherwise, the least code that is correct on edge cases.
 
 - No abstraction, wrapper, option, config flag or "for later" code that the task did not ask for.
 - No helper for a one-time operation. Three similar lines beat a premature abstraction.

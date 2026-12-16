@@ -63,6 +63,21 @@
       "suspicious": {
         "noArrayIndexKey": "off",
         "noEmptyBlockStatements": "error"
+      },
+      "complexity": {
+        "noExcessiveLinesPerFunction": {
+          "level": "error",
+          "options": {
+            "maxLines": 60,
+            "skipBlankLines": true
+          }
+        },
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": {
+            "maxAllowedComplexity": 15
+          }
+        }
       }
     }
   },
@@ -76,6 +91,9 @@
         "rules": {
           "suspicious": {
             "noEmptyBlockStatements": "off"
+          },
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off"
           }
         }
       }

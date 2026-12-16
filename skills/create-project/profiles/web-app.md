@@ -36,6 +36,7 @@ scripts/{check-exports.ts, biome/*.grit}
 
 - Vitest config, in `vitest.config.ts` or the `test` block of `vite.config.ts`: `test: { expect: { requireAssertions: true }, exclude: [...configDefaults.exclude, "e2e/**"] }`, with `configDefaults` from `vitest/config`. A test without an `expect` fails; `assert` and `.should` do not count.
 - `playwright.config.ts`: `testDir: "e2e"`, so Playwright does not pick up the vitest files. `webServer` starts the dev server (`command`, `url`, `reuseExistingServer: !process.env.CI`) and `use.baseURL` points at it.
+- `biome.json` fails a function over 60 lines (blank lines not counted; test files exempt) or over cognitive complexity 15. When a long function really reads best as one piece (a parser, a state machine, one lookup table), put `// biome-ignore lint/complexity/noExcessiveLinesPerFunction: <why>` above it; the reason is required.
 - `biome.json` sets `noFloatingPromises` to error. It is a nursery rule, so a Biome upgrade can change it; keep it on.
 - The Grit rules: no interpolated Tailwind classes, parse with zod instead of a type assertion, no `vi.mock` of our own modules, no `toBeDefined`/`toBeTruthy`/`toBeFalsy`, and no `catch` that drops the error without a comment saying why.
 

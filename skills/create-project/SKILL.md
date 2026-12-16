@@ -24,7 +24,8 @@ Every project starts with the safety nets already in place. Adding them later is
 6. CI pins every action to a commit SHA with the version in a comment. Resolve SHAs at scaffold time (`gh api repos/<owner>/<action>/git/ref/tags/<tag>`); never write a SHA from memory. `permissions: contents: read` unless a job needs more.
 7. A first test that exercises real logic, not a placeholder.
 8. Run the check command. It must pass before you report.
-9. Do not commit or create a GitHub repo unless the user asks.
+9. Last, copy `profiles/shared/.claude/settings.json`, after the steps above that need `gh`. Its deny rules stop an unattended build from pushing, publishing, deploying, setting secrets, running `gh` or reading keys and env files. Add the profile's own deploy and publish commands to it. The rules match by prefix, so they are a speed bump, not a boundary: the boundary is running the build in `/sandbox`.
+10. Do not commit or create a GitHub repo unless the user asks.
 
 ## Profiles
 

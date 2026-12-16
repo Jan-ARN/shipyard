@@ -1,6 +1,6 @@
 ---
 name: review-before-merge
-description: Author-side review of the current branch before a human sees the PR - blind agents try to break the committed change in their own worktrees, every finding is proven by a run and re-run, then the PR text is checked against the diff and a short PR body is drafted. Reports only, edits no project code. Use before opening or marking a PR ready, when the user says "review my branch", "is this ready to merge", "check before I open the PR", or runs /review-before-merge. For someone else's PR use pr-review.
+description: Author-side review of the current branch before a human sees the PR - blind agents try to break the committed change in their own worktrees, every finding is proven by a run and re-run, then the PR text is checked against the diff and a short PR body is drafted. Reports only, edits no project code. Use before opening or marking a PR ready, when the user says "review my branch", "is this ready to merge", "check before I open the PR", or runs /review-before-merge. For someone else's PR use code-review.
 argument-hint: "[base branch; default: the repo's default branch]"
 ---
 
@@ -13,7 +13,7 @@ This skill reports. It does not edit project code, commit or push.
 ## 1. Scope
 
 - If `git status --porcelain` shows changes, stop: tell the user to commit first. Breaker worktrees are fresh checkouts and do not carry uncommitted work.
-- Base: `git merge-base origin/HEAD HEAD`; without a remote, the default branch (`main`); or the argument. Record `BASE` and `HEAD` as SHAs.
+- Base: run `git fetch origin` first, then `git merge-base origin/HEAD HEAD`; without a remote, the default branch (`main`); or the argument. Record `BASE` and `HEAD` as SHAs. If `BASE` equals `HEAD`, there is nothing to review: stop and say so.
 - Read the change only with `git diff --stat` and `git diff BASE..HEAD`. Do not read commit messages or the PR yet.
 - Over about 400 changed lines across unrelated areas: propose a split into stacked PRs, one per area, in merge order. Review anyway.
 

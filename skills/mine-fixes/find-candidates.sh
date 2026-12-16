@@ -5,7 +5,7 @@
 #   message:   no type, and the subject says fix, revert, broke, restore, ...
 #   rechanged: no type, at most 40 changed code lines, and at least half of the removed lines
 #              were written within the window. Larger untyped commits were mostly features.
-# Typed commits other than fix/revert are skipped: on lanboard their "keep"/"instead of"
+# Typed commits other than fix/revert are skipped: in one real repo their "keep"/"instead of"
 # wording and their re-changed lines were iteration, not fixes.
 set -euo pipefail
 cd "${1:-.}"
@@ -40,7 +40,7 @@ small_recent_rewrite() {
 git log --no-merges -n "$max" --format='%H %at %s' | while read -r sha when subject; do
   reason=""
   if grep -qE "$fix_type" <<<"$subject"; then
-    reason=type
+    reason="type"
   elif grep -qE "$any_type" <<<"$subject"; then
     continue
   elif grep -qiE "$fix_words" <<<"$subject"; then

@@ -1,6 +1,6 @@
 #!/bin/bash
 # SessionStart and SubagentStart: hand the always-on rules to Claude as session context. Skipped in
-# repos whose origin matches an EXCLUDE_ORIGIN in the shipyard config (see README).
+# repos where a remote matches an EXCLUDE_ORIGIN in the shipyard config (see README).
 exec /usr/bin/python3 -c '
 import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])

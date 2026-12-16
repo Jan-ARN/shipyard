@@ -10,17 +10,17 @@ Two failure modes ruin agent brainstorms. Ideas come out generic (a note app, a 
 
 ## 1. Discover (kept away from the inventors)
 
-Spawn one `shipyard:idea-scout`. It returns a portrait of the user and a list of their existing projects. **Do not pass the portrait to makers or shapers.** You use it in step 4, and only there. The makers get only `references/capabilities.md` (what the user can build), the banned list and the user's theme.
+Spawn one `shipyard:idea-scout`. It returns a portrait of the user and a list of their existing projects. **Do not pass the portrait to makers or shapers.** You use it in step 4, and only there. The makers get only the text of `references/capabilities.md` (what the user can build), the banned list and the user's theme.
 
 ## 2. Hunt and invent
 
 Run `date +%s` once. The seed picks each team's far-field domain and technique from `references/teams.md`, so two runs differ.
 
-Spawn the five teams' `shipyard:idea-maker` agents in one message. Each gets its territory, its technique, `references/capabilities.md`, the banned list and the theme. Nothing about the user's interests, projects or work.
+Spawn the five teams' `shipyard:idea-maker` agents in one message. Each gets its territory, its technique, the text of `references/capabilities.md`, the banned list and the theme, all pasted into its prompt: makers and shapers read the web and have no file access. Nothing about the user's interests, projects or work.
 
 Each maker first collects **signals**: evidence that real people have a need, or that something new became possible (a complaint thread, a feature request with many votes, a won't-fix issue, an app review pattern, a new API, a trend with numbers). Then it invents eight standalone products from those signals, at least two of them deliberately strange.
 
-Spawn one `shipyard:idea-shaper` per team in one message, each with only its team's raw ideas and signals. It keeps two or three and turns them into cards (`references/teams.md`).
+Spawn one `shipyard:idea-shaper` per team in one message, each with only its team's raw ideas and signals. It keeps two or three and turns them into cards; paste the card format from `references/teams.md` into its prompt.
 
 ## 3. Kill what exists or is not new
 

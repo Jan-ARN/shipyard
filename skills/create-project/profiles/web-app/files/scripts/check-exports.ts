@@ -55,6 +55,7 @@ function dynamicImportNames(code: string, start: number, end: number): string[] 
   return ALL;
 }
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one regex pass per syntax form, reads top to bottom as one parser
 export function parseModule(source: string): ModuleInfo {
   const code = stripComments(source);
   const declared: Declared[] = [];
@@ -116,20 +117,16 @@ function sourceFiles(dir: string): string[] {
 const isTest = (file: string) => /\.test\.tsx?$/.test(file);
 
 function findUnusedExports(root: string): { file: string; line: number; name: string }[] {
-  const files = ROOTS.flatMap((r) => sourceFiles(join(root, r)));
+  const files = ROOTS.map((r) => join(root, r)).filter((dir) => existsSync(dir)).flatMap(sourceFiles);
   const modules = new Map(files.map((f) => [f, parseModule(readFileSync(f, "utf8"))]));
   const used = new Map<string, Set<string> | typeof ALL>();
 
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one recursive walk; its steps only make sense together
   const markUsed = (file: string, names: string[] | typeof ALL, seen = new Set<string>()) => {
-    if (seen.has(file)) return;
+    const current = used.get(file);
+    if (seen.has(file) || current === ALL) return;
     seen.add(file);
-    const current = used.get(file) ?? new Set<string>();
-    if (current === ALL) return;
-    if (names === ALL) used.set(file, ALL);
-    else {
-      for (const n of names) current.add(n);
-      used.set(file, current);
-    }
+    used.set(file, names === ALL ? ALL : new Set([...(current ?? []), ...names]));
     const info = modules.get(file);
     if (!info) return;
     const own = new Set(info.declared.map((d) => d.name));

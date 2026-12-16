@@ -1,6 +1,6 @@
 ---
 name: mine-fixes
-description: Mine an existing repo's git history for the mistakes that keep coming back - fix and revert commits plus code rewritten within days - cluster them into patterns, and turn each pattern into the cheapest guard that stops it (lint rule, type, test, e2e or ui-check, comment). Also ranks hotspot files by fix commits times size. Use on an older project before cleaning it up, as step 0 of upgrade-old-project, or when the user asks "what keeps breaking", "where are the bugs", "learn from our fixes", or runs /mine-fixes.
+description: Mine an existing repo's git history for the mistakes that keep coming back - fix and revert commits plus code rewritten within days - cluster them into patterns, and turn each pattern into the cheapest guard that stops it (lint rule, type, test, e2e or UI check, comment). Also ranks hotspot files by fix commits times size. Use on an older project before cleaning it up, as step 0 of upgrade-old-project, or when the user asks "what keeps breaking", "where are the bugs", "learn from our fixes", or runs /mine-fixes.
 argument-hint: "[repo path; default: current directory] [max commits; default: 500]"
 ---
 
@@ -22,7 +22,7 @@ Other typed commits are skipped: on a labelled repo their re-changed lines were 
 
 ## 2. Cluster with a fresh agent
 
-Spawn one `shipyard:fix-clusterer` agent with only the repo path and the candidate list. Do not pass your guesses about what the patterns are: an agent handed a theory confirms it. Over about 70 candidates, split the list by time range and spawn one clusterer per part in one message (one agent read 65 lanboard diffs on about 260k tokens), then merge patterns that name the same mistake.
+Spawn one `shipyard:fix-clusterer` agent with only the repo path and the candidate list. Do not pass your guesses about what the patterns are: an agent handed a theory confirms it. Over about 70 candidates, split the list by time range and spawn one clusterer per part in one message (one agent read 65 diffs on about 260k tokens), then merge patterns that name the same mistake.
 
 A pattern counts from 3 commits. Everything below is a one-off and only counted.
 
@@ -33,7 +33,7 @@ For each pattern, take the first layer that can stop it:
 1. **Lint**: the bad code has a shape a rule can match.
 2. **Type**: a union, branded type or exhaustive switch makes it fail to compile.
 3. **Test**: it shows only when the code runs (ordering, parsing, state transitions).
-4. **e2e or `ui-check`**: it shows only in a real browser or device (layout, safe areas, scroll, focus).
+4. **e2e or UI check** (the `ui-check` skill, if installed): it shows only in a real browser or device (layout, safe areas, scroll, focus).
 5. **Comment** at the place it would be repeated, when nothing above can express it.
 
 Check the clusterer's choice against the code before accepting it. A pattern about intent ("kept the wrong state on purpose") is never a lint rule.

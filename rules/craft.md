@@ -23,6 +23,7 @@ Before you write, take the first rung that fully works:
 
 - One function does one thing at one level of abstraction. Split when a block needs a name to be understood, not to hit a line count.
 - A long function is fine when it reads top to bottom as one story (a parser, a state machine, a migration). A short function that hides a surprise is not.
+- Where the project's lint caps function size (the shipyard web-app scaffold: 60 lines, cognitive complexity 15), such a function keeps its shape with `// biome-ignore lint/complexity/noExcessiveLinesPerFunction: <why>` or `// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: <why>` above it. The reason is required. Split only when the parts read better than the whole.
 - Prefer deep modules: a small interface over real work. A file that only forwards calls should not exist.
 - Pure logic in a core, I/O at the edge. Parse input into precise types at the boundary, then trust the types.
 - Model states as a union with a `kind`, not as booleans that must agree. Derive values, do not sync them.

@@ -28,7 +28,7 @@ Every council member and the council's judge are Claude, and models tend to favo
 
 ## Always on
 
-Hooks load `rules/` into every session and into code-writing subagents: write less code, name things clearly, ask while planning but never while building. When Claude commits code, a hook reminds it to run `/less-code` and `/remove-slop-comments` on the change. The security baseline is not always on: it lives where it acts, in `/threat-model`, the project profiles and the spec checker. In repos excluded in the config no rules load, and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked.
+Hooks load `rules/` into every session and into code-writing subagents: write less code, name things clearly, ask while planning but never while building. When Claude commits code, a hook reminds it to run `/less-code` and `/remove-slop-comments` on the change. The security baseline is not always on: it lives where it acts, in `/threat-model`, the project profiles and the spec checker. In repos excluded in the config no rules load, and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked. Every other skill still works there, including `/review-before-merge` and `/mine-fixes`, which only read and report. Block more with `EXCLUDE_SKILL`.
 
 ## Install
 
@@ -48,6 +48,7 @@ It lives at `${XDG_CONFIG_HOME:-~/.config}/shipyard/config`, outside any repo. E
 | Key | What it does | Default |
 |---|---|---|
 | `EXCLUDE_ORIGIN` | A Python regex, matched case-insensitively against the repo's `git remote get-url origin`. In a matching repo, no rules load and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked. The idea scout in `/brainstorm-ideas` also skips matching repos. Use it for work repos. Repeat the line for more patterns. | No repo is excluded |
+| `EXCLUDE_SKILL` | A skill name, without the `shipyard:` prefix, that is also blocked in excluded repos. Repeat the line for more skills. | Only the four project skills are blocked |
 | `PROJECTS_DIR` | Folder where `/plan-new-tool` and `/create-project` create new projects, and where the idea scout looks for your existing ones. | The parent of the current directory |
 | `WORK_GH_OWNER` | GitHub owner whose PRs by you the idea scout skims (titles only) for themes. | Not searched |
 | `WORK_ISSUES_REPO` | `owner/repo` whose issues assigned to you the idea scout skims (titles only). | Not searched |
@@ -56,6 +57,8 @@ It lives at `${XDG_CONFIG_HOME:-~/.config}/shipyard/config`, outside any repo. E
 ```
 # Keep shipyard out of my employer's repos
 EXCLUDE_ORIGIN=github\.com[:/]acme-corp/
+# Keep mine-fixes out of them too
+EXCLUDE_SKILL=mine-fixes
 PROJECTS_DIR=~/code
 WORK_GH_OWNER=acme-corp
 REFERENCE_WEB_APP=~/code/recipe-box

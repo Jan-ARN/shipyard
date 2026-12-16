@@ -37,7 +37,7 @@ Hooks load `rules/` into every session and into code-writing subagents: write le
 /plugin install shipyard@shipyard
 ```
 
-Update with `/plugin marketplace update shipyard`, then `/reload-plugins`.
+Update with `/plugin marketplace update shipyard`, then `/plugin update shipyard@shipyard`, then `/reload-plugins`.
 
 ## Config
 

@@ -6,7 +6,7 @@
 
 A Claude Code plugin for planning and building personal tools
 
-**14 skills · 7 agents · 2 rules · 3 project profiles**
+**16 skills · 9 agents · 2 rules · 3 project profiles**
 
 </div>
 
@@ -19,9 +19,10 @@ A Claude Code plugin for planning and building personal tools
 2. **`/create-project`** sets up git, CI with pinned actions, one check command, CSP and a short CLAUDE.md. Profiles: web-app, local-tool, mac-app.
 3. **`/build-from-spec`** builds in a fresh session under `/goal`: it shapes the data first, hands each unit to a fresh builder agent, reviews the diff and verifies on the real surface. The spec's checks are the finish condition, so Claude Code itself won't let it stop early. It never stops to ask: open choices go to `QUESTIONS.md` with what it picked and why.
 4. **`/check-against-spec`** has a separate agent grade the result against the spec. **`/less-code`** and **`/remove-slop-comments`** trim each finished feature before it is committed.
-5. **`/prevent-repeat-mistakes`** turns a repeated mistake into a type, a lint rule or a test.
+5. **`/review-before-merge`** has blind agents try to break the branch before a human sees the PR. Every finding is proven by a run, and only then is the PR text checked against the diff.
+6. **`/prevent-repeat-mistakes`** turns a repeated mistake into a type, a lint rule or a test.
 
-**`/upgrade-old-project`** brings an older repo up to the same baseline.
+**`/upgrade-old-project`** brings an older repo up to the same baseline, starting with **`/mine-fixes`**, which turns the repo's past fix commits into patterns, guards and a list of hotspots.
 
 Every council member and the council's judge are Claude, and models tend to favour their own model family. The council lowers the pull toward agreeing with you; it does not remove it.
 
@@ -63,7 +64,7 @@ REFERENCE_WEB_APP=~/code/recipe-box
 ## Layout
 
 - `skills/`: one folder per skill
-- `agents/`: council member, spec checker, less-code reviewer, builder, idea scout, maker and shaper
+- `agents/`: council member, spec checker, less-code reviewer, builder, breaker, fix clusterer, idea scout, maker and shaper
 - `hooks/`: rule loader, commit reminder and the excluded-repo guard
 - `rules/`, `templates/`: always-on rules (craft, autonomy); SPEC, ADR, CLAUDE.md, features.json, QUESTIONS
 - `evals/`: one case per behaviour that must not regress. `evals/run.sh --tag fast` after changing a skill (about $1), `evals/run.sh` for the whole suite including the web and council cases

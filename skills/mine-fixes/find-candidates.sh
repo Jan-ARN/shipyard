@@ -5,7 +5,7 @@
 #   message:   no type, and the subject says fix, revert, broke, restore, ...
 #   rechanged: no type, at most 40 changed code lines, and at least half of the removed lines
 #              were written within the window. Larger untyped commits were mostly features.
-# Typed commits other than fix/revert are skipped: on lanboard their "keep"/"instead of"
+# Typed commits other than fix/revert are skipped: in one real repo their "keep"/"instead of"
 # wording and their re-changed lines were iteration, not fixes.
 set -euo pipefail
 cd "${1:-.}"

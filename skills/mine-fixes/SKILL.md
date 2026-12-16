@@ -22,7 +22,7 @@ Other typed commits are skipped: on a labelled repo their re-changed lines were 
 
 ## 2. Cluster with a fresh agent
 
-Spawn one `shipyard:fix-clusterer` agent with only the repo path and the candidate list. Do not pass your guesses about what the patterns are: an agent handed a theory confirms it. Over about 70 candidates, split the list by time range and spawn one clusterer per part in one message (one agent read 65 lanboard diffs on about 260k tokens), then merge patterns that name the same mistake.
+Spawn one `shipyard:fix-clusterer` agent with only the repo path and the candidate list. Do not pass your guesses about what the patterns are: an agent handed a theory confirms it. Over about 70 candidates, split the list by time range and spawn one clusterer per part in one message (one agent read 65 diffs on about 260k tokens), then merge patterns that name the same mistake.
 
 A pattern counts from 3 commits. Everything below is a one-off and only counted.
 

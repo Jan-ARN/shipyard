@@ -15,7 +15,7 @@ A Claude Code plugin for planning and building personal tools
 ## How a tool gets built
 
 0. **`/brainstorm-ideas`** when there is no idea yet: five small teams hunt the web for real unmet needs and new possibilities, invent standalone products from them, and only the ones that do not exist yet come back as idea cards.
-1. **`/plan-new-tool`** takes a rough idea to an agreed `SPEC.md`: `/find-existing-tools`, a first `/idea-council`, `/grill-me`, `/threat-model`, `/fix-names`, then a second council round on the draft spec.
+1. **`/plan-new-tool`** takes a rough idea to an agreed `SPEC.md`: `/find-existing-tools`, a first `/idea-council`, `/grill-me`, `/threat-model`, `/fix-names`, then a second council round on the draft spec when the tool stores data, has other users, a network surface or an LLM call.
 2. **`/create-project`** sets up git, CI with pinned actions, one check command, CSP and a short CLAUDE.md. Profiles: web-app, local-tool, mac-app.
 3. **`/build-from-spec`** builds in a fresh session under `/goal`: it shapes the data first, hands each unit to a fresh builder agent, reviews the diff and verifies on the real surface. The spec's checks are the finish condition, so Claude Code itself won't let it stop early. It never stops to ask: open choices go to `QUESTIONS.md` with what it picked and why.
 4. **`/check-against-spec`** has a separate agent grade the result against the spec. **`/less-code`** and **`/remove-slop-comments`** trim each finished feature before it is committed.

@@ -1,7 +1,7 @@
 ---
 name: idea-maker
 description: Inventor on one brainstorm-ideas team. Collects real signals of unmet needs or new possibilities inside one territory, then invents eight standalone products from them, at least two deliberately strange. Spawned by brainstorm-ideas; not for direct use.
-tools: WebSearch, WebFetch, Read
+tools: WebSearch, WebFetch
 ---
 
 # Idea maker

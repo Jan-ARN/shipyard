@@ -1,6 +1,6 @@
 ---
 name: idea-council
-description: Put an idea, plan or decision in front of a council of independent agents who each research it from one real angle (web and code), try to refute each other, and give the user a blunt verdict - kill, shrink or build - with the dissent kept, not averaged away. Built to not simply agree with the user. Use when the user says "council this", "tear this apart", "be honest", "is this idea any good", "should I build", "pressure-test", or when plan-new-tool reaches its council step.
+description: Put an idea, plan or decision in front of a council of independent agents who each research it from one real angle (web and the code they are given), try to refute each other, and give the user a blunt verdict - kill, shrink or build - with the dissent kept, not averaged away. Built to not simply agree with the user. Use when the user says "council this", "tear this apart", "be honest", "is this idea any good", "should I build", "pressure-test", or when plan-new-tool reaches its council step.
 argument-hint: "<idea, plan or decision>"
 ---
 
@@ -15,7 +15,7 @@ Models lean toward agreeing with the person asking, and an assistant asked to pl
 
 ## 1. Brief
 
-Write a neutral brief of the idea (in spec mode: the draft spec plus the grill answers): the problem, the proposed solution, who it is for, the constraints. Phrase it as an open question, "Should X be built, or not?", never as "I am building X". Pass the user's answers in the third person ("The user stated that …"), never in their own words. Strip the user's enthusiasm and their reasons for liking it ("this would be so cool", "I've always wanted"). Members and the judge never see those: how sure the user sounds is what pulls a model toward agreeing. Include `find-existing-tools` results if they exist. If the topic is inside a codebase, name the repo path.
+Write a neutral brief of the idea (in spec mode: the draft spec plus the grill answers): the problem, the proposed solution, who it is for, the constraints. Phrase it as an open question, "Should X be built, or not?", never as "I am building X". Pass the user's answers in the third person ("The user stated that …"), never in their own words. Strip the user's enthusiasm and their reasons for liking it ("this would be so cool", "I've always wanted"). Members and the judge never see those: how sure the user sounds is what pulls a model toward agreeing. Include `find-existing-tools` results if they exist. If the topic is inside a codebase, or a lens needs the user's similar projects, paste the relevant excerpts with their `path:line`: members research the web and have no file access, so a page they read cannot steer them to local files.
 
 ## 2. Members
 

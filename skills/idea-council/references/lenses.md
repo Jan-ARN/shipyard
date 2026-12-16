@@ -9,7 +9,7 @@ You are the person who would use this every week. Is the problem frequent and pa
 Find what already exists: open-source projects, apps, built-in platform features, SaaS. For each: does it do the core job, and what is genuinely missing? Evidence: links, last release dates, feature lists. Argue kill if an existing option covers 80% for free.
 
 ## feasibility
-Can this be built well within the stated appetite with the stated stack? Name the hardest part (platform limits, iOS PWA restrictions, API rate limits, offline sync, push, background jobs) and whether it is solved or a rabbit hole. Evidence: platform docs, known limits, `path:line` in the user's similar projects.
+Can this be built well within the stated appetite with the stated stack? Name the hardest part (platform limits, iOS PWA restrictions, API rate limits, offline sync, push, background jobs) and whether it is solved or a rabbit hole. Evidence: platform docs, known limits, `path:line` in the excerpts from the user's similar projects in the brief.
 
 ## abuse
 Assume someone wants to misuse or break this: steal the data, take over accounts, run up costs, inject prompts, use it to attack others. What is the most likely attack given who can reach it? Is the data worth stealing? Evidence: OWASP categories, platform security docs, known incidents with similar tools.

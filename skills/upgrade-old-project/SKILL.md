@@ -27,6 +27,7 @@ Check each item and record pass, fail or not applicable, with `path:line` or the
 | Web security | CSP and security headers; boundary input parsed with schemas; session lifetime in days |
 | Local tools | Bound to `127.0.0.1`; Host and Origin checked |
 | Agent docs | CLAUDE.md under 60 lines with commands and traps |
+| Agent permissions | `.claude/settings.json` denies at least what `create-project/profiles/shared/.claude/settings.json` denies, plus the project's own deploy and publish commands |
 | Naming | One name for folder, repo, package, binary |
 | Size | No file over about 500 lines without a reason; no duplicated blocks across files (jscpd) |
 | Dead code | No unused files, exports or dependencies (knip); shims marked temporary; no commented-out code |
@@ -50,6 +51,6 @@ Order the failures: security first, then the check command and CI (so every late
 
 ## 3. Fix
 
-One branch per area, one small commit per fix, Conventional Commits. After each step run the check command. Splitting a god file or renaming is a pure refactor: no behaviour change, tests pass before and after. Use `less-code`, `fix-names` and `remove-slop-comments` for those passes.
+One branch per area, one small commit per fix, Conventional Commits. For agent permissions, merge: add the missing `deny` entries to the existing `.claude/settings.json` and keep everything already there, including its `allow` and `ask` lists. After each step run the check command. Splitting a god file or renaming is a pure refactor: no behaviour change, tests pass before and after. Use `less-code`, `fix-names` and `remove-slop-comments` for those passes.
 
 Never push or open PRs unless the user asks. Report the audit table with what is now fixed and what is left.

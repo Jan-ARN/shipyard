@@ -1,6 +1,6 @@
 # <Tool name>: spec
 
-Status: draft | agreed · Date: <YYYY-MM-DD>
+Status: draft | agreed · Date: <YYYY-MM-DD> · Profile: web-app | local-tool | mac-app
 
 ## Problem
 

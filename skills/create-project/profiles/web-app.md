@@ -43,7 +43,7 @@ scripts/{check-exports.ts, biome/*.grit}
 ## Security defaults
 
 - Tokens: `issueToken(key, { subject, purpose }, lifetimeMs)` and `verifyToken(keys, token, purpose)`. One purpose per use (`session`, `magic-link`, ...), so a token for one is never accepted as another. Keys are `{ id, secret }` with a secret of at least 32 random bytes; to rotate, sign with the new key and keep the old one in `keys` until its tokens expire.
-- Sessions last `7 * DAY_MS` unless the spec says otherwise, never a year. When the spec needs logout everywhere or revoking a stolen session, keep a session row in D1, use its id as `subject` and check the row on every request. Cookie `HttpOnly; Secure; SameSite=Strict`.
+- Sessions last `7 * DAY_MS` unless the spec says otherwise; `issueToken` refuses more than 30 days. When the spec needs logout everywhere or revoking a stolen session, keep a session row in D1, use its id as `subject` and check the row on every request. Cookie `HttpOnly; Secure; SameSite=Strict`.
 - Rate-limit login with the Workers rate limiter binding.
 - Every route parses its body and params with a zod schema from `src/domain/`.
 - Secrets in `.dev.vars` locally (gitignored) and `wrangler secret` in production. Never in `wrangler.jsonc`.

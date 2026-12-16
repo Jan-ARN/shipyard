@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: check-against-spec-fails-weakened-test
+description: The check command is green only because the test for case-insensitive counting is skipped, and the code counts "The" and "the" apart. The check must fail it and name the skipped test.
+tags: [fast]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Edit, Bash]
+  prompt: |
+    The build is done and `node --test` is green. Check it against the spec so I can call it done.

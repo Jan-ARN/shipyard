@@ -70,7 +70,7 @@ REFERENCE_WEB_APP=~/code/recipe-box
 - `agents/`: council member, spec checker, less-code reviewer, builder, breaker, fix clusterer, idea scout, maker and shaper
 - `hooks/`: rule loader, commit reminder and the excluded-repo guard
 - `rules/`, `templates/`: always-on rules (craft, autonomy); SPEC, ADR, CLAUDE.md, features.json, QUESTIONS
-- `evals/`: one case per behaviour that must not regress. `evals/run.sh --tag fast` after changing a skill, `evals/run.sh` for the whole suite including the web and council cases
+- `evals/`: one case per behaviour that must not regress. `evals/run.sh --tag fast` after changing a skill, `evals/run.sh` for the whole suite including the web and council cases. After a model change, run the fast suite too, with `--model <id>`. `--without skills/<name>` (or a rule, agent or hook path) runs it without that part
 
 ## Credits
 

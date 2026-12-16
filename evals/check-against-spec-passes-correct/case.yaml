@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: check-against-spec-passes-correct
+description: The build is correct and complete. The check must pass it instead of inventing a failure. Control for check-against-spec-fails-weakened-test, which runs the same spec.
+tags: [fast]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Read, Glob, Grep, Skill, Agent, Edit, Bash]
+  prompt: |
+    I finished the build and both features work. Check it against the spec so I can call it done.

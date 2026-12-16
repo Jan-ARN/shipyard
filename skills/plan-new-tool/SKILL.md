@@ -36,7 +36,7 @@ Work in a folder `<PROJECTS_DIR>/<tool-name>/` (`PROJECTS_DIR` in `${XDG_CONFIG_
     /goal Build from SPEC.md, one feature at a time, with the build-from-spec skill. Done when: the latest /check-against-spec report in this session marks every feature in features.json as passing, `<check>` passes in this session, /less-code and /remove-slop-comments ran on the final change, and the session ends by printing QUESTIONS.md in full and every test file the build deleted or changed, each with its reason.
     ```
 
-    `/goal` makes Claude Code itself refuse to stop until a judge model sees that condition met. The judge reads only the conversation, so the condition names reports, command runs and printed files that appear in the session, not "it works" or the contents of a file nobody printed. The build session follows the autonomy rule: no questions, choices go to `QUESTIONS.md`.
+    `/goal` makes Claude Code itself refuse to stop until a judge model sees that condition met. The judge reads only the conversation, so the condition names reports, command runs and printed files that appear in the session, not "it works" or the contents of a file nobody printed. The build session follows the autonomy rule: no questions, choices go to `QUESTIONS.md`. Tell the user to start that session in `/sandbox`: the never-push and never-deploy rules are otherwise only text and the project's deny list.
 
 ## Rules
 

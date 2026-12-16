@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(gh *)",
+      "Bash(npm publish *)",
+      "Bash(wrangler deploy *)",
+      "Bash(npx wrangler deploy *)",
+      "Bash(wrangler secret *)",
+      "Bash(npx wrangler secret *)",
+      "Read(~/.ssh/**)",
+      "Read(~/.config/gh/**)",
+      "Read(./.dev.vars)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

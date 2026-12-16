@@ -26,7 +26,7 @@ Flag, with `path:line`:
 
 Never flag:
 
-- validation at a trust boundary, error handling that prevents data loss, security controls, accessibility, anything the spec or task explicitly asked for;
+- validation at a trust boundary, error handling that prevents data loss, security controls, accessibility, anything the spec or task explicitly asked for. A `catch` that swallows an error or relabels every error as one kind prevents no data loss: flag it;
 - a long function that reads top to bottom as one story;
 - code that is longer because it is correct on an edge case the short version misses.
 

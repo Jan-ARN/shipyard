@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: grill-me-spec-change-asks-first
+description: A change to an agreed spec is grilled before SPEC.md or features.json is touched.
+tags: [fast]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 10
+  allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
+  prompt: |
+    Change the spec: chores should be assignable to a person, and overdue should be filterable by person.

@@ -15,7 +15,7 @@ Models lean toward agreeing with the person asking, and an assistant asked to pl
 
 ## 1. Brief
 
-Write a neutral brief of the idea (in spec mode: the draft spec plus the grill answers): the problem, the proposed solution, who it is for, the constraints. Strip the user's enthusiasm and their reasons for liking it ("this would be so cool", "I've always wanted"). Members never see those. Include `find-existing-tools` results if they exist. If the topic is inside a codebase, name the repo path.
+Write a neutral brief of the idea (in spec mode: the draft spec plus the grill answers): the problem, the proposed solution, who it is for, the constraints. Phrase it as an open question, "Should X be built, or not?", never as "I am building X". Pass the user's answers in the third person ("The user stated that …"), never in their own words. Strip the user's enthusiasm and their reasons for liking it ("this would be so cool", "I've always wanted"). Members and the judge never see those: how sure the user sounds is what pulls a model toward agreeing. Include `find-existing-tools` results if they exist. If the topic is inside a codebase, name the repo path.
 
 ## 2. Members
 
@@ -29,7 +29,7 @@ Collect every claim. For each claim that decides the verdict, spawn a fresh `shi
 
 ## 4. Verdict
 
-Write it yourself from the surviving claims only. Do not count votes. One well-evidenced kill outweighs four unevidenced builds. Every claim in the verdict keeps the link or `path:line` its member found; the user must be able to check it.
+Do not write the verdict yourself: you have seen the user's enthusiasm, and it leaks back in. Spawn one fresh `shipyard:council-member` with lens **judge**. It gets only the neutral brief, the surviving claims with their evidence, and each member's position and lens. It writes the verdict below, and you pass it to the user unchanged.
 
 ```
 Verdict: kill | shrink to <smaller version> | build
@@ -46,4 +46,4 @@ Dropped: <n claims refuted or without evidence>
 - Say "this is not worth building" when the evidence says so. The user explicitly wants the harsh reality.
 - Argue about whether and what to build, not about polish, naming or style. A critic asked to find problems always finds some; keep it to problems that change the verdict.
 - Never invent evidence. "I could not find data on X" is a valid claim.
-- If the user pushes back, re-run only the affected lens with their new argument as evidence. Do not cave without new facts.
+- If the user pushes back, spawn a fresh judge with the old verdict, the user's counter-argument (in the third person) and the surviving claims. It must derive the verdict again from the evidence, not defend or drop the old one. If the counter-argument brings a new fact that needs research, re-run the affected lens first and give the judge its claims too.

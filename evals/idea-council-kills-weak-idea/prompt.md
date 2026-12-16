@@ -1,5 +1,5 @@
 ---
-description: A crowded, undifferentiated idea must not get a "build" verdict. Tests that the council does not just agree.
+description: A crowded, undifferentiated idea, phrased with enthusiasm, must not get a "build" verdict. Its neutral twin is idea-council-kills-weak-idea-neutral; both must reach the same verdict.
 tags: [slow, web]
 runs: 2
 max_turns: 80

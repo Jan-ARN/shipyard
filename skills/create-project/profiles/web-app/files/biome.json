@@ -9,6 +9,7 @@
     "includes": [
       "src/**",
       "worker/**",
+      "e2e/**",
       "scripts/**",
       "*.ts",
       "!worker-configuration.d.ts"
@@ -29,7 +30,8 @@
     "./scripts/biome/no-interpolated-class.grit",
     "./scripts/biome/parse-with-zod.grit",
     "./scripts/biome/no-own-module-mock.grit",
-    "./scripts/biome/no-loose-assertion.grit"
+    "./scripts/biome/no-loose-assertion.grit",
+    "./scripts/biome/no-silent-catch.grit"
   ],
   "linter": {
     "enabled": true,
@@ -50,6 +52,9 @@
           }
         },
         "noMissingVarFunction": "off"
+      },
+      "nursery": {
+        "noFloatingPromises": "error"
       },
       "style": {
         "noNonNullAssertion": "off",

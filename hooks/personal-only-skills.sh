@@ -7,7 +7,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, sys.argv[1] + "/hooks")
 from excluded_repo import is_excluded_repo
 
-PERSONAL_ONLY = {"plan-new-tool", "create-project", "upgrade-old-project"}
+PERSONAL_ONLY = {"plan-new-tool", "create-project", "upgrade-old-project", "build-from-spec"}
 
 try:
     event = json.load(sys.stdin)

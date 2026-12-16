@@ -40,7 +40,7 @@ small_recent_rewrite() {
 git log --no-merges -n "$max" --format='%H %at %s' | while read -r sha when subject; do
   reason=""
   if grep -qE "$fix_type" <<<"$subject"; then
-    reason=type
+    reason="type"
   elif grep -qE "$any_type" <<<"$subject"; then
     continue
   elif grep -qiE "$fix_words" <<<"$subject"; then

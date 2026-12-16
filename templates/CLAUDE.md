@@ -11,12 +11,12 @@
 
 ## Done means
 
-A feature is done when `/check-against-spec` passes it against `SPEC.md`. Run `/less-code` and `/remove-slop-comments` before each commit. Open choices go to `QUESTIONS.md`, not to a question in chat.
+A feature is done when `/check-against-spec` passes it against `SPEC.md`. Run `/less-code` and `/remove-slop-comments` on each finished feature before committing it. Open choices go to `QUESTIONS.md`, not to a question in chat.
 
 To build unattended, start the session with:
 
 ```
-/goal Build from SPEC.md, one feature at a time, with pstack poteto-mode. Done when: the latest /check-against-spec report in this session marks every feature in features.json as passing, `<check>` passes in this session, /less-code and /remove-slop-comments ran on the final change, and every choice made without the user is listed in QUESTIONS.md.
+/goal Build from SPEC.md, one feature at a time, with the build-from-spec skill. Done when: the latest /check-against-spec report in this session marks every feature in features.json as passing, `<check>` passes in this session, /less-code and /remove-slop-comments ran on the final change, and the session ends by printing QUESTIONS.md in full and every test file the build deleted or changed, each with its reason.
 ```
 
 ## Rules for this project

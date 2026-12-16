@@ -28,16 +28,18 @@ Every council member and the council's judge are Claude, and models tend to favo
 
 ## Always on
 
-Hooks load `rules/` into every session and into code-writing subagents: write less code, name things clearly, ask while planning but never while building. When Claude commits code, a hook reminds it to run `/less-code` and `/remove-slop-comments` if they have not run on that change yet. The security baseline is not always on: it lives where it acts, in `/threat-model`, the project profiles and the spec checker. In repos excluded in the config no rules load, and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked when Claude calls them (a slash command you type yourself still runs). Every other skill still works there, including `/review-before-merge` and `/mine-fixes`, which read and report by default. Block more with `EXCLUDE_SKILL`.
+Hooks load `rules/` into every session and into code-writing subagents: write less code, name things clearly, ask while planning but never while building. When Claude commits code, a hook reminds it to run `/less-code` and `/remove-slop-comments` if they have not run on that change yet. The security baseline is not always on: it lives where it acts, in `/threat-model`, the project profiles and the spec checker. In repos excluded in the config no rules load (they do load if the config cannot be read), and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked when Claude calls them (a slash command you type yourself still runs). Every other skill still works there, including `/review-before-merge` and `/mine-fixes`, which read and report by default. Block more with `EXCLUDE_SKILL`.
 
 ## Install
+
+Needs Claude Code, `git`, and Python 3.9 or newer at `/usr/bin/python3` for the hooks (macOS ships it with the Xcode command line tools).
 
 ```
 /plugin marketplace add Jan-ARN/shipyard
 /plugin install shipyard@shipyard
 ```
 
-Update with `/plugin marketplace update shipyard`, then `/plugin update shipyard@shipyard`, then `/reload-plugins`.
+Update with `/plugin marketplace update shipyard`, then `/plugin update shipyard@shipyard`, then `/reload-plugins`. Remove it with `/plugin uninstall shipyard@shipyard` and `/plugin marketplace remove shipyard`; the config file, if you made one, stays until you delete it.
 
 ## Config
 

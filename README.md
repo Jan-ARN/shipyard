@@ -6,7 +6,7 @@
 
 A Claude Code plugin for planning and building personal tools
 
-**14 skills · 7 agents · 3 rules · 3 project profiles**
+**14 skills · 7 agents · 2 rules · 3 project profiles**
 
 </div>
 
@@ -23,9 +23,11 @@ A Claude Code plugin for planning and building personal tools
 
 **`/upgrade-old-project`** brings an older repo up to the same baseline.
 
+Every council member and the council's judge are Claude, and models tend to favour their own model family. The council lowers the pull toward agreeing with you; it does not remove it.
+
 ## Always on
 
-Hooks load `rules/` into every session and subagent: write less code, name things clearly, keep the security baseline, ask while planning but never while building. In repos excluded in the config no rules load, and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked.
+Hooks load `rules/` into every session and into code-writing subagents: write less code, name things clearly, ask while planning but never while building. In a project with a `SPEC.md`, a hook reminds the build to run `/less-code` and `/remove-slop-comments` when it commits. The security baseline is not always on: it lives where it acts, in `/threat-model`, the project profiles and the spec checker. In repos excluded in the config no rules load, and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked.
 
 ## Install
 
@@ -62,8 +64,8 @@ REFERENCE_WEB_APP=~/code/recipe-box
 
 - `skills/`: one folder per skill
 - `agents/`: council member, spec checker, less-code reviewer, builder, idea scout, maker and shaper
-- `hooks/`: rule loader and the excluded-repo guard
-- `rules/`, `templates/`: always-on rules; SPEC, ADR, CLAUDE.md, features.json, QUESTIONS
+- `hooks/`: rule loader, commit reminder and the excluded-repo guard
+- `rules/`, `templates/`: always-on rules (craft, autonomy); SPEC, ADR, CLAUDE.md, features.json, QUESTIONS
 - `evals/`: one case per behaviour that must not regress. `evals/run.sh --tag fast` after changing a skill (about $1), `evals/run.sh` for the whole suite including the web and council cases
 
 ## Credits

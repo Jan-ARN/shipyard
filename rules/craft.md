@@ -37,7 +37,7 @@ Before you write, take the first rung that fully works:
 
 ## Comments
 
-Every comment must state something the code cannot: a platform quirk, an external constraint, a non-obvious ordering, why ignoring an error is safe, a link to the upstream bug. Nothing that restates code, labels sections, narrates steps or describes the change. Run the `remove-slop-comments` skill before committing.
+Every comment must state something the code cannot: a platform quirk, an external constraint, a non-obvious ordering, why ignoring an error is safe, a link to the upstream bug. Nothing that restates code, labels sections, narrates steps or describes the change.
 
 ## Corrected twice
 

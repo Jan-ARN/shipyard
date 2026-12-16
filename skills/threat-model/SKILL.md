@@ -34,7 +34,7 @@ Then apply the Rule of Two (Meta, 2025): within one run, an agent may have at mo
 
 If the tool stores data about people other than the user (a partner, friends, a LAN group), also walk LINDDUN's privacy questions at each store: can records be linked to one person, identified, or seen by someone who should not know they exist; does anyone learn their data is kept; can they have it deleted.
 
-Always check these, because the user's projects have hit them before: session lifetime, missing CSP, a local server reachable by any website (DNS rebinding, missing Origin check), secrets in the client bundle, unpinned CI actions with write tokens.
+Always check these, because the user's projects have hit them before: session lifetime, login without a rate limit, secrets compared without constant time, a failed auth or permission check that does not deny, missing CSP, a local server reachable by any website (DNS rebinding, missing Origin check), secrets in the client bundle, unpinned CI actions with write tokens.
 
 ## 3. What are we going to do about it
 
@@ -44,7 +44,7 @@ For each threat, exactly one of:
 - **Remove**: change the design so the threat cannot exist (do not store it, do not expose it, no public endpoint). Prefer this.
 - **Accept**: why the risk is acceptable for this tool, in one sentence. The user must agree.
 
-Start from `rules/security-baseline.md` in this plugin; only deviations need discussion.
+Start from `references/security-baseline.md` in this skill's folder; only deviations need discussion.
 
 ## 4. Did we do a good job
 

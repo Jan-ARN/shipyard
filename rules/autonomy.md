@@ -5,5 +5,5 @@
   1. Pick the option that is easiest to reverse and safest (less data kept, less access granted, less code).
   2. Record it in `QUESTIONS.md` at the repo root: the question, what you chose, why, and what changes if the user picks otherwise.
   3. Keep going.
-- A feature is done only when the `check-against-spec` skill passes it. Before committing a finished feature, run `less-code` and then `remove-slop-comments` on its change. Run them without being asked; nobody may be there to ask.
+- A feature is done only when the `check-against-spec` skill passes it.
 - Stop only for an action that is destructive, outward-facing or irreversible (deploy, delete data, push to main, spend money, install outside the lockfile). Those wait for the user.

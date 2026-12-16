@@ -24,7 +24,7 @@ Read `references/principles.md` in this folder before the first feature. Pass th
 3. **Delegate.** Spawn a fresh `shipyard:builder` per unit. The brief gives the goal, the file paths, the chosen data shape, the acceptance checks it must meet, the check command and this folder's path. The brief is the whole bar. Builders on disjoint files can run in parallel; anything two of them would write goes to one builder. A fix round or follow-up goes to a fresh builder with the original brief, the new directive and the previous report.
 4. **Review.** Read every builder's diff yourself. You own its work: a diff that ignores the shape, adds scope or weakens a test goes back. Write the choices the builder reports into `QUESTIONS.md` yourself; builders never write it, so parallel builders do not collide.
 5. **Verify on the real surface.** Run the feature the way a user would (CLI, HTTP call, browser, simulator) and read the actual output. "It compiles", a builder's self-report or a check on the wrong surface is not a pass, and inconclusive counts as a fail.
-6. **Commit.** Run `less-code`, then `remove-slop-comments`, on the feature's change. Commit in small ordered steps that are each green on their own: subtraction before reshape, failing test before fix.
+6. **Commit.** Run `less-code`, then `remove-slop-comments`, on the feature's change. Commit in small ordered steps that are each green on their own: subtraction before reshape, failing test before fix. A commit that deletes a test, weakens an assertion, or touches the lockfile or CI config says why in its message.
 7. **Grade.** Run `check-against-spec`. A fail goes to the loop below; a pass moves to the next feature.
 
 ## When something fails

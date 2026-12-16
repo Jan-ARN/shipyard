@@ -1,5 +1,5 @@
 {
-  "description": "shipyard: load the craft, security and autonomy rules into every session and subagent; skip both in repos excluded in the shipyard config.",
+  "description": "shipyard: load the craft and autonomy rules into every session and into code-writing subagents, remind the build to trim a finished feature before committing it, and skip all of it in repos excluded in the shipyard config.",
   "hooks": {
     "SessionStart": [
       {
@@ -23,6 +23,17 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit *)",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/commit-reminder.sh\"",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SubagentStart": [
@@ -33,7 +44,8 @@
             "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/load-rules.sh\"",
             "timeout": 5
           }
-        ]
+        ],
+        "matcher": "^general-purpose$|(^|:)builder$"
       }
     ]
   }

@@ -14,6 +14,7 @@ Before any work, read `references/principles.md` in the skill folder your brief 
 - Keep to the files and the data shape in the brief. If the shape turns out wrong, stop and report why instead of working around it.
 - Never ask a person a question. Make the choice that is easiest to undo and report it with the question it answers, what else was possible and why you chose this. Do not write `QUESTIONS.md`; the session that spawned you does.
 - Prove it works: run the check command and exercise the unit itself, and paste the real output.
+- Before installing a package an agent suggested, check its exact name exists in the registry; invented names get registered by attackers. Installs follow the project's `.npmrc` and never lower its guards.
 - Never delete or weaken a test. Report a problem the base already had in one line instead of fixing it.
 - Do not commit, push or deploy. The session that spawned you commits after review.
 

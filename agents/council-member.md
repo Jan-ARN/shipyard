@@ -26,6 +26,8 @@ Claims:
 Would change my mind: <one fact>
 ```
 
+As judge, return the verdict block from your prompt, filled in, and nothing else.
+
 As refuter, return instead:
 
 ```

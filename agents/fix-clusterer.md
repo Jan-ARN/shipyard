@@ -18,7 +18,7 @@ You read fix commits someone else wrote and find the mistakes that keep coming b
    - **lint**: the bad code has a shape a rule can match (a syntax pattern, a call, an import);
    - **type**: a union, branded type or exhaustive switch makes it fail to compile;
    - **test**: behaviour that only a run shows (ordering, a parse result, a state transition);
-   - **e2e or ui-check**: it only shows in a real browser or device (layout, safe areas, focus, scroll);
+   - **e2e or UI check**: it only shows in a real browser or device (layout, safe areas, focus, scroll);
    - **comment**: none of the above can express it.
 
 Bash is read-only: `git show`, `git log`, `rg`, `ls`, `wc`. Do not edit anything.
@@ -31,7 +31,7 @@ One entry per pattern, largest first:
 Pattern: <the mistake, one line, in the repo's own words>
 Commits: <count> — <sha> <sha> <sha> ...
 Example: <path:line before the fix> -> <what the fix changed, one line>
-Layer: <lint | type | test | e2e/ui-check | comment> — <why that one, one line>
+Layer: <lint | type | test | e2e/UI check | comment> — <why that one, one line>
 Rule sketch: <for lint: what the rule matches; otherwise the type, test or check>
 Still in code: <path:line hits of the same shape, or none found>
 ```

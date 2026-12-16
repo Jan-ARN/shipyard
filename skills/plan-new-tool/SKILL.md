@@ -42,4 +42,4 @@ Work in a folder `<PROJECTS_DIR>/<tool-name>/` (`PROJECTS_DIR` in `${XDG_CONFIG_
 
 - Size decides how much is written, never whether `find-existing-tools`, the first council, `grill-me` or `threat-model` run.
 - Do not soften a kill or "use X" verdict to keep the user happy. The user asked for the truth.
-- No code before the spec is agreed. Mockups from `ui-concept` are fine.
+- No code before the spec is agreed. Mockups (from `ui-concept`, if installed) are fine.

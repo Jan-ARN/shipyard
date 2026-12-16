@@ -49,4 +49,4 @@ scripts/{check-exports.ts, biome/*.grit}
 - Secrets in `.dev.vars` locally (gitignored) and `wrangler secret` in production. Never in `wrangler.jsonc`.
 - `wrangler.jsonc`: `run_worker_first: ["/api/*"]` and SPA fallback.
 
-For PWA plumbing use the `app-shell` skill; for the look use `ui-concept`, then `house-style`.
+If installed, use the `app-shell` skill for PWA plumbing, and `ui-concept`, then `house-style`, for the look.

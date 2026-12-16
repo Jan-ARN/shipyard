@@ -1,6 +1,6 @@
 ---
 name: threat-model
-description: Use when planning a tool or feature that has users, a network surface, stored data, secrets or an LLM call, when the user asks "how could this get hacked", "is this secure", "threat model", or when plan-new-tool reaches its threat-model step. Maps trust boundaries, walks STRIDE and turns each mitigation into a test in SPEC.md. For existing code, use security-audit.
+description: Use when planning a tool or feature that has users, a network surface, stored data, secrets or an LLM call, when the user asks "how could this get hacked", "is this secure", "threat model", or when plan-new-tool reaches its threat-model step. Maps trust boundaries, walks STRIDE and turns each mitigation into a test in SPEC.md. For existing code, use a security-audit skill if one is installed.
 argument-hint: "<spec or feature>"
 ---
 

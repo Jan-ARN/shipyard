@@ -1,7 +1,7 @@
 {
   "name": "shipyard-ci-plugin",
   "private": true,
-  "devDependencies": {
-    "@anthropic-ai/claude-code": "2.1.340"
+  "optionalDependencies": {
+    "@anthropic-ai/claude-code-linux-x64": "2.1.340"
   }
 }

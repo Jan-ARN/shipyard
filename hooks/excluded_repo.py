@@ -20,9 +20,12 @@ def remote_urls(folder, seen):
     if real in seen:
         return []
     seen.add(real)
-    result = subprocess.run(["git", "-C", folder, "remote", "-v"], capture_output=True, text=True, timeout=3)
+    result = subprocess.run(
+        ["git", "-C", folder, "remote", "-v"],
+        capture_output=True, text=True, timeout=3, env={**os.environ, "LC_ALL": "C"},
+    )
     if result.returncode != 0:
-        if "not a git repository" in result.stderr:
+        if "not a git repository" in result.stderr:  # English because of LC_ALL=C
             return []
         raise RuntimeError(result.stderr)
     urls = {fields[1] for fields in map(str.split, result.stdout.splitlines()) if len(fields) >= 2}

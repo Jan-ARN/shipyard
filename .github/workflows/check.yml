@@ -26,7 +26,7 @@ jobs:
           cache-dependency-path: ci/plugin/package-lock.json
       - run: npm ci && npm audit signatures
         working-directory: ci/plugin
-      # The wrapper's postinstall only copies this binary into place; running it directly keeps install scripts off.
+      # The platform package alone: the claude-code wrapper needs its postinstall, and install scripts stay off.
       - run: ci/plugin/node_modules/@anthropic-ai/claude-code-linux-x64/claude plugin validate .
       - run: /usr/bin/python3 -m unittest discover -s tests
       - run: git ls-files -z '*.json' | xargs -0 -n1 python3 -m json.tool > /dev/null

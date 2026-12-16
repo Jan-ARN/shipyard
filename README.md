@@ -28,7 +28,7 @@ Every council member and the council's judge are Claude, and models tend to favo
 
 ## Always on
 
-Hooks load `rules/` into every session and into code-writing subagents: write less code, name things clearly, ask while planning but never while building. In a project with a `SPEC.md`, a hook reminds the build to run `/less-code` and `/remove-slop-comments` when it commits. The security baseline is not always on: it lives where it acts, in `/threat-model`, the project profiles and the spec checker. In repos excluded in the config no rules load, and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked.
+Hooks load `rules/` into every session and into code-writing subagents: write less code, name things clearly, ask while planning but never while building. When Claude commits code, a hook reminds it to run `/less-code` and `/remove-slop-comments` on the change. The security baseline is not always on: it lives where it acts, in `/threat-model`, the project profiles and the spec checker. In repos excluded in the config no rules load, and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked.
 
 ## Install
 

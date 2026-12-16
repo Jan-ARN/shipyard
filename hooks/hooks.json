@@ -1,5 +1,5 @@
 {
-  "description": "shipyard: load the craft and autonomy rules into every session and into code-writing subagents, remind the build to trim a finished feature before committing it, and skip all of it in repos excluded in the shipyard config.",
+  "description": "shipyard: load the craft and autonomy rules into every session and into code-writing subagents, remind Claude to run less-code and remove-slop-comments when it commits code, and skip all of it in repos excluded in the shipyard config.",
   "hooks": {
     "SessionStart": [
       {

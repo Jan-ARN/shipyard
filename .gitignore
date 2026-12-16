@@ -2,3 +2,4 @@
 evals/results/
 /research/
 /scripts/
+__pycache__/

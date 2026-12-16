@@ -14,6 +14,8 @@ try:
     event = json.load(sys.stdin)
 except ValueError:
     sys.exit(0)
+if not isinstance(event, dict):
+    sys.exit(0)
 tool_input = event.get("tool_input") or {}
 requested = str(tool_input.get("skill") or tool_input.get("name") or "").lstrip("/")
 plugin, _, skill = requested.rpartition(":")

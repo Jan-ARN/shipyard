@@ -11,10 +11,13 @@ try:
     event = json.load(sys.stdin)
 except ValueError:
     sys.exit(0)
-# Also catches `git -c key=value commit`; hooks.json only narrows to commands starting with git.
-if not re.search(r"\bgit\b.*\bcommit\b", str((event.get("tool_input") or {}).get("command") or "")):
+if not isinstance(event, dict):
     sys.exit(0)
-if is_excluded_repo(event.get("cwd")):
+# `commit` as the subcommand, after any global options such as `-c key=value` or `-C path`.
+command = str((event.get("tool_input") or {}).get("command") or "")
+if not re.search(r"\bgit(?:\s+-[cC]\s+\S+|\s+--?[\w-]+(?:=\S+)?)*\s+commit\b", command):
+    sys.exit(0)
+if is_excluded_repo(event.get("cwd"), when_unsure=False):
     sys.exit(0)
 print(json.dumps({"hookSpecificOutput": {
     "hookEventName": "PreToolUse",

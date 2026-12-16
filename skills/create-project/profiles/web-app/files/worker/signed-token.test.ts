@@ -60,6 +60,10 @@ describe("signed tokens", () => {
     await expect(verifyToken([weakKey], token, "session", NOW)).rejects.toThrow(/32 bytes/);
   });
 
+  it("refuses a lifetime over 30 days", async () => {
+    await expect(issueToken(KEY, SESSION, 365 * DAY_MS, NOW)).rejects.toThrow(/30 days/);
+  });
+
   it("compares strings by value", async () => {
     expect(await constantTimeEqual("same", "same")).toBe(true);
     expect(await constantTimeEqual("same", "diff")).toBe(false);

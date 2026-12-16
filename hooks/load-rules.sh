@@ -11,7 +11,10 @@ try:
     event = json.load(sys.stdin)
 except ValueError:
     event = {}
-if is_excluded_repo(event.get("cwd")):
+if not isinstance(event, dict):
+    event = {}
+# Rules still load when the guard cannot tell: they only shape code, and losing them silently is worse.
+if is_excluded_repo(event.get("cwd"), when_unsure=False):
     sys.exit(0)
 event_name = event.get("hook_event_name") or "SessionStart"
 text = "\n\n".join(p.read_text() for p in sorted((root / "rules").glob("*.md")))

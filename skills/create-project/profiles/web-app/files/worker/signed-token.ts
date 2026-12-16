@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const DAY_MS = 86_400_000;
 const MIN_SECRET_BYTES = 32;
+const MAX_LIFETIME_MS = 30 * DAY_MS;
 
 // `id` goes into every token so keys can rotate: sign with the newest, verify against all still trusted.
 export type SigningKey = { id: string; secret: string };
@@ -56,6 +57,7 @@ export async function issueToken(
   nowMs = Date.now(),
 ): Promise<{ token: string; payload: TokenPayload }> {
   if (!/^[A-Za-z0-9_-]+$/.test(key.id)) throw new Error("key id must be base64url characters");
+  if (!(lifetimeMs > 0 && lifetimeMs <= MAX_LIFETIME_MS)) throw new Error("token lifetime must be between 0 and 30 days");
   const payload: TokenPayload = { ...claims, issuedAtMs: nowMs, expiresAtMs: nowMs + lifetimeMs };
   const signedPart = `${key.id}.${encodeBase64url(encoder.encode(JSON.stringify(payload)))}`;
   const signature = await crypto.subtle.sign("HMAC", await importHmacKey(key.secret), encoder.encode(signedPart));

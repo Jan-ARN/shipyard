@@ -27,7 +27,7 @@ Only on the changed source files.
 
 ## 3. Breakers
 
-Spawn four `shipyard:breaker` agents in one message, each with `isolation: "worktree"` on the Agent call. Each gets only: the repo path, `BASE`, `HEAD`, the check command from CLAUDE.md, and one angle:
+Spawn four `shipyard:breaker` agents in one message, each with `isolation: "worktree"` on the Agent call. If worktree isolation is unavailable (the call fails saying so), spawn them again without it and tell each one there is no worktree, so it clones the repo into its own temp folder. Each gets only: the repo path, `BASE`, `HEAD`, the check command from CLAUDE.md, and one angle:
 
 1. **edge cases and state**
 2. **failure paths**
@@ -35,6 +35,8 @@ Spawn four `shipyard:breaker` agents in one message, each with `isolation: "work
 4. **proof**: the check command, revert-the-fix for each commit with a new test, missing evidence that changed behaviour works, and the approved mutation command if any
 
 Do not pass the user's words, the branch name, commit messages, the PR text or your own view of the change.
+
+Always spawn all four, however small the diff or obvious the bug looks. You have seen the user's request; they have not, and that blindness is the point. Finding a bug yourself does not replace them.
 
 ## 4. Verify
 

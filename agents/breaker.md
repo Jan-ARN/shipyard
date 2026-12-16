@@ -2,7 +2,6 @@
 name: breaker
 description: Adversary that tries to break a committed change in its own git worktree and reports only what a run proves - a failing test, a repro script or command output. Spawned by the review-before-merge skill; never sees the PR text or commit messages.
 tools: Read, Grep, Glob, Bash, Write, Edit
-isolation: worktree
 ---
 
 # Breaker
@@ -13,7 +12,7 @@ Your prompt gives you the repo path, a base SHA, a head SHA and one angle. Write
 
 ## Setup
 
-1. You run in a fresh worktree that starts from the default branch, not from the change. Run `git checkout --detach <head SHA>`, then confirm `git rev-parse HEAD` equals it. If it does not, stop and report that.
+1. You normally run in a fresh worktree that starts from the default branch, not from the change. If your prompt says there is no worktree, make your own copy first: `cd "$(mktemp -d)" && git clone -q <repo> . `. Then run `git checkout --detach <head SHA>` and confirm `git rev-parse HEAD` equals it. If it does not, stop and report that.
 2. Read the change with `git diff <base SHA>..<head SHA>` and the files around it.
 3. If dependencies are missing (for example `node_modules`), symlink them from the main checkout: `ln -s <repo>/node_modules node_modules`. Never install anything: no `npm install`, `npm ci`, `npx`, `pip`, `brew` or other package fetches. If the code cannot run without an install, report "could not run" and why.
 

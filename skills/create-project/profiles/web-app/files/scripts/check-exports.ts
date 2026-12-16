@@ -55,13 +55,8 @@ function dynamicImportNames(code: string, start: number, end: number): string[] 
   return ALL;
 }
 
-export function parseModule(source: string): ModuleInfo {
-  const code = stripComments(source);
-  const declared: Declared[] = [];
+function collectImports(code: string): Use[] {
   const uses: Use[] = [];
-  const starFrom: string[] = [];
-  const lineAt = (index: number) => code.slice(0, index).split("\n").length;
-
   for (const m of code.matchAll(/^\s*import\s+(?:type\s+)?([^;"'`]*?)\s*from\s*["']([^"']+)["']/gm)) {
     uses.push({ spec: m[2] ?? "", names: importClauseNames(m[1] ?? "", code) });
   }
@@ -69,20 +64,30 @@ export function parseModule(source: string): ModuleInfo {
     const start = m.index ?? 0;
     uses.push({ spec: m[1] ?? "", names: dynamicImportNames(code, start, start + m[0].length) });
   }
+  return uses;
+}
+
+function collectReExports(code: string, lineAt: (index: number) => number): ModuleInfo {
+  const info: ModuleInfo = { declared: [], uses: [], starFrom: [] };
   for (const m of code.matchAll(/^\s*export\s+(?:type\s+)?(\*(?:\s+as\s+(\w+))?|\{([^}]*)\})\s*from\s*["']([^"']+)["']/gm)) {
     const spec = m[4] ?? "";
     const line = lineAt((m.index ?? 0) + (m[0].length - m[0].trimStart().length));
     if (m[3] !== undefined) {
       const specifiers = parseSpecifierList(m[3]);
-      uses.push({ spec, names: specifiers.map((s) => s.imported) });
-      for (const s of specifiers) declared.push({ name: s.local, line });
+      info.uses.push({ spec, names: specifiers.map((s) => s.imported) });
+      for (const s of specifiers) info.declared.push({ name: s.local, line });
     } else if (m[2]) {
-      uses.push({ spec, names: ALL });
-      declared.push({ name: m[2], line });
+      info.uses.push({ spec, names: ALL });
+      info.declared.push({ name: m[2], line });
     } else {
-      starFrom.push(spec);
+      info.starFrom.push(spec);
     }
   }
+  return info;
+}
+
+function collectLocalExports(code: string, lineAt: (index: number) => number): Declared[] {
+  const declared: Declared[] = [];
   for (const m of code.matchAll(
     /^export\s+(default\s+)?(?:declare\s+)?(?:abstract\s+)?(?:async\s+)?(?:function\*?|const|let|var|class|type|interface|enum)\s+(\w+)/gm,
   )) {
@@ -95,7 +100,18 @@ export function parseModule(source: string): ModuleInfo {
     const line = lineAt(m.index ?? 0);
     for (const s of parseSpecifierList(m[1] ?? "")) declared.push({ name: s.local, line });
   }
-  return { declared, uses, starFrom };
+  return declared;
+}
+
+export function parseModule(source: string): ModuleInfo {
+  const code = stripComments(source);
+  const lineAt = (index: number) => code.slice(0, index).split("\n").length;
+  const reExports = collectReExports(code, lineAt);
+  return {
+    declared: [...reExports.declared, ...collectLocalExports(code, lineAt)],
+    uses: [...collectImports(code), ...reExports.uses],
+    starFrom: reExports.starFrom,
+  };
 }
 
 function resolveSpecifier(from: string, spec: string): string | undefined {
@@ -113,32 +129,33 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
+function namesNotDeclaredIn(info: ModuleInfo, names: string[] | typeof ALL): string[] | typeof ALL {
+  if (names === ALL) return ALL;
+  const own = new Set(info.declared.map((d) => d.name));
+  return names.filter((n) => !own.has(n));
+}
+
+function starExportTargets(file: string, info: ModuleInfo): string[] {
+  return info.starFrom.map((spec) => resolveSpecifier(file, spec)).filter((target) => target !== undefined);
+}
+
 const isTest = (file: string) => /\.test\.tsx?$/.test(file);
 
 function findUnusedExports(root: string): { file: string; line: number; name: string }[] {
-  const files = ROOTS.flatMap((r) => sourceFiles(join(root, r)));
+  const files = ROOTS.map((r) => join(root, r)).filter((dir) => existsSync(dir)).flatMap(sourceFiles);
   const modules = new Map(files.map((f) => [f, parseModule(readFileSync(f, "utf8"))]));
   const used = new Map<string, Set<string> | typeof ALL>();
 
   const markUsed = (file: string, names: string[] | typeof ALL, seen = new Set<string>()) => {
-    if (seen.has(file)) return;
+    const current = used.get(file);
+    if (seen.has(file) || current === ALL) return;
     seen.add(file);
-    const current = used.get(file) ?? new Set<string>();
-    if (current === ALL) return;
-    if (names === ALL) used.set(file, ALL);
-    else {
-      for (const n of names) current.add(n);
-      used.set(file, current);
-    }
+    used.set(file, names === ALL ? ALL : new Set([...(current ?? []), ...names]));
     const info = modules.get(file);
     if (!info) return;
-    const own = new Set(info.declared.map((d) => d.name));
-    const forwarded = names === ALL ? ALL : names.filter((n) => !own.has(n));
+    const forwarded = namesNotDeclaredIn(info, names);
     if (forwarded !== ALL && forwarded.length === 0) return;
-    for (const spec of info.starFrom) {
-      const target = resolveSpecifier(file, spec);
-      if (target) markUsed(target, forwarded, new Set(seen));
-    }
+    for (const target of starExportTargets(file, info)) markUsed(target, forwarded, new Set(seen));
   };
 
   for (const entry of ENTRY_FILES) markUsed(join(root, entry), ALL);

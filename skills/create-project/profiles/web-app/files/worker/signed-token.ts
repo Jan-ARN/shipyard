@@ -8,17 +8,17 @@ const tokenPayloadSchema = z.object({
   expiresAtMs: z.number().int().positive(),
 });
 
-export type TokenPayload = z.infer<typeof tokenPayloadSchema>;
+type TokenPayload = z.infer<typeof tokenPayloadSchema>;
 
 const encoder = new TextEncoder();
 
-export function encodeBase64url(bytes: Uint8Array): string {
+function encodeBase64url(bytes: Uint8Array): string {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-export function decodeBase64url(text: string): Uint8Array<ArrayBuffer> {
+function decodeBase64url(text: string): Uint8Array<ArrayBuffer> {
   if (!/^[A-Za-z0-9_-]*$/.test(text)) throw new Error("not base64url");
   const binary = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
   return Uint8Array.from(binary, (char) => char.charCodeAt(0));

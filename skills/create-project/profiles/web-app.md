@@ -4,7 +4,7 @@ Reference project: the one at `REFERENCE_WEB_APP` in the shipyard config (`${XDG
 
 ## Stack
 
-React 19, Vite, Tailwind 4, zustand, zod; Hono on Cloudflare Workers with D1 (and a Durable Object only if the spec needs live push); vitest; Playwright for browser tests; Biome for lint only (no formatter); TypeScript strict with `noUncheckedIndexedAccess`.
+React 19, Vite, Tailwind 4, zustand, zod; Hono on Cloudflare Workers with D1 (and a Durable Object only if the spec needs live push); vitest; Playwright for browser tests; `@types/node` for the scripts; Biome for lint only (no formatter); TypeScript strict with `noUncheckedIndexedAccess`.
 
 ## Layout
 

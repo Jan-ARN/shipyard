@@ -1,6 +1,7 @@
 #!/bin/bash
 # PreToolUse(Skill): skills that scaffold or retrofit a whole project are for personal repos only.
-# Denies them, plus any EXCLUDE_SKILL, when origin matches an EXCLUDE_ORIGIN in the shipyard config (see README).
+# Denies them, plus any EXCLUDE_SKILL, when a remote matches an EXCLUDE_ORIGIN in the shipyard config (see README),
+# or when the config or git cannot be read.
 exec /usr/bin/python3 -c '
 import json, sys
 sys.dont_write_bytecode = True
@@ -16,7 +17,10 @@ except ValueError:
 tool_input = event.get("tool_input") or {}
 requested = str(tool_input.get("skill") or tool_input.get("name") or "").lstrip("/")
 plugin, _, skill = requested.rpartition(":")
-blocked = PERSONAL_ONLY | {value for key, value in read_config() if key == "EXCLUDE_SKILL"}
+try:
+    blocked = PERSONAL_ONLY | {value for key, value in read_config() if key == "EXCLUDE_SKILL"}
+except Exception:
+    blocked = PERSONAL_ONLY
 if plugin not in ("", "shipyard") or skill not in blocked:
     sys.exit(0)
 if not is_excluded_repo(event.get("cwd")):

@@ -47,7 +47,7 @@ It lives at `${XDG_CONFIG_HOME:-~/.config}/shipyard/config`, outside any repo. E
 
 | Key | What it does | Default |
 |---|---|---|
-| `EXCLUDE_ORIGIN` | A Python regex, matched case-insensitively against the repo's `git remote get-url origin`. In a matching repo, no rules load and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked. The idea scout in `/brainstorm-ideas` also skips matching repos. Use it for work repos. Repeat the line for more patterns. | No repo is excluded |
+| `EXCLUDE_ORIGIN` | A Python regex, matched case-insensitively against every remote of the repo, and of a local checkout it was cloned from. A config or pattern that cannot be read counts as a match. In a matching repo, no rules load and `/plan-new-tool`, `/create-project`, `/upgrade-old-project` and `/build-from-spec` are blocked. The idea scout in `/brainstorm-ideas` also skips matching repos. Use it for work repos. Repeat the line for more patterns. | No repo is excluded |
 | `EXCLUDE_SKILL` | A skill name, without the `shipyard:` prefix, that is also blocked in excluded repos. Repeat the line for more skills. | Only the four project skills are blocked |
 | `PROJECTS_DIR` | Folder where `/plan-new-tool` and `/create-project` create new projects, and where the idea scout looks for your existing ones. | The parent of the current directory |
 | `WORK_GH_OWNER` | GitHub owner whose PRs by you the idea scout skims (titles only) for themes. | Not searched |

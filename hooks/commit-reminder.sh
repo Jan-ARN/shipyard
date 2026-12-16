@@ -5,14 +5,15 @@ exec /usr/bin/python3 -c '
 import json, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, sys.argv[1] + "/hooks")
+import re
 from excluded_repo import is_excluded_repo
 
 try:
     event = json.load(sys.stdin)
 except ValueError:
     sys.exit(0)
-# hooks.json filters with `if`, but Claude Code runs the hook unfiltered when it cannot split a Bash command.
-if "git commit" not in str((event.get("tool_input") or {}).get("command") or ""):
+# Also catches `git -c key=value commit`; hooks.json only narrows to commands starting with git.
+if not re.search(r"\bgit\b.*\bcommit\b", str((event.get("tool_input") or {}).get("command") or "")):
     sys.exit(0)
 if is_excluded_repo(event.get("cwd")):
     sys.exit(0)

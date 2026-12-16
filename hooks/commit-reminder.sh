@@ -2,10 +2,9 @@
 # PreToolUse(Bash, if git commit): reminds Claude to trim code changes before committing them.
 # It never allows or denies: an unattended build must not stall on a prompt.
 exec /usr/bin/python3 -c '
-import json, sys
+import json, re, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, sys.argv[1] + "/hooks")
-import re
 from excluded_repo import is_excluded_repo
 
 try:

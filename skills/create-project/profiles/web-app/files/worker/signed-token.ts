@@ -52,7 +52,7 @@ export async function constantTimeEqual(a: string, b: string): Promise<boolean> 
 export async function issueToken(
   key: SigningKey,
   claims: { subject: string; purpose: string },
-  lifetimeMs = 7 * DAY_MS,
+  lifetimeMs: number,
   nowMs = Date.now(),
 ): Promise<{ token: string; payload: TokenPayload }> {
   if (!/^[A-Za-z0-9_-]+$/.test(key.id)) throw new Error("key id must be base64url characters");

@@ -16,7 +16,7 @@ class HookTest(unittest.TestCase):
         (self.config_home / "shipyard").mkdir(parents=True)
 
     def write_config(self, text):
-        (self.config_home / "shipyard" / "config").write_bytes(text if isinstance(text, bytes) else text.encode())
+        (self.config_home / "shipyard" / "config").write_text(text)
 
     def repo(self, name, **remotes):
         folder = self.tmp / name
@@ -70,7 +70,7 @@ class PersonalOnlySkills(HookTest):
         folder = self.repo("mine", origin="git@github.com:me/app.git")
         self.write_config("EXCLUDE_ORIGIN=([unclosed\n")
         self.assertEqual(self.skill_decision(folder), "deny")
-        self.write_config(b"EXCLUDE_ORIGIN=\xff\xfe\n")
+        (self.config_home / "shipyard" / "config").write_bytes(b"EXCLUDE_ORIGIN=\xff\xfe\n")
         self.assertEqual(self.skill_decision(folder), "deny")
 
     def test_extra_skills_and_other_plugins(self):

@@ -7,8 +7,8 @@ const SESSION = { subject: "alice", purpose: "session" };
 const NOW = 1_700_000_000_000;
 
 describe("signed tokens", () => {
-  it("accepts a token it issued until it expires, 7 days by default", async () => {
-    const { token } = await issueToken(KEY, SESSION, undefined, NOW);
+  it("accepts a token it issued until it expires", async () => {
+    const { token } = await issueToken(KEY, SESSION, 7 * DAY_MS, NOW);
     expect(await verifyToken([KEY], token, "session", NOW + DAY_MS)).toEqual({
       subject: "alice",
       purpose: "session",

@@ -6,4 +6,4 @@
   2. Record it in `QUESTIONS.md` at the repo root: the question, what you chose, why, and what changes if the user picks otherwise.
   3. Keep going.
 - A feature is done only when the `check-against-spec` skill passes it.
-- Stop only for an action that is destructive, outward-facing or irreversible (deploy, delete data, push to main, spend money, install outside the lockfile). Those wait for the user.
+- Stop only for an action that is destructive, outward-facing or irreversible (deploy, delete data, push to main, spend money, install outside the lockfile). Those wait for the user. A unit that needs a new package goes into `QUESTIONS.md` with the exact name, version and why; build what does not need it.

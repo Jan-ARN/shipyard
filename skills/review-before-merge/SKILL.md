@@ -13,7 +13,7 @@ This skill reports. It does not edit project code, commit or push.
 ## 1. Scope
 
 - If `git status --porcelain` shows changes, stop: tell the user to commit first. Breaker worktrees are fresh checkouts and do not carry uncommitted work.
-- Base: `git merge-base origin/HEAD HEAD`; without a remote, the default branch (`main`); or the argument. Record `BASE` and `HEAD` as SHAs.
+- Base: run `git fetch origin` first, then `git merge-base origin/HEAD HEAD`; without a remote, the default branch (`main`); or the argument. Record `BASE` and `HEAD` as SHAs. If `BASE` equals `HEAD`, there is nothing to review: stop and say so.
 - Read the change only with `git diff --stat` and `git diff BASE..HEAD`. Do not read commit messages or the PR yet.
 - Over about 400 changed lines across unrelated areas: propose a split into stacked PRs, one per area, in merge order. Review anyway.
 

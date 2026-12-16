@@ -1,6 +1,5 @@
 #!/bin/bash
 # PreToolUse(Bash, if git commit): reminds Claude to trim code changes before committing them.
-# Skipped in repos excluded in the shipyard config.
 # It never allows or denies: an unattended build must not stall on a prompt.
 exec /usr/bin/python3 -c '
 import json, sys
@@ -12,6 +11,7 @@ try:
     event = json.load(sys.stdin)
 except ValueError:
     sys.exit(0)
+# hooks.json filters with `if`, but Claude Code runs the hook unfiltered when it cannot split a Bash command.
 if "git commit" not in str((event.get("tool_input") or {}).get("command") or ""):
     sys.exit(0)
 if is_excluded_repo(event.get("cwd")):

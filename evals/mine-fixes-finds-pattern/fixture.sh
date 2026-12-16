@@ -4,29 +4,31 @@ git init -q -b main
 git config user.name eval && git config user.email eval@example.invalid
 mkdir -p src
 printf '{"type":"module"}\n' > package.json
-commit() { # day message
-  local when="2026-01-01T12:00:00Z"
-  when=$(date -u -j -v+"$1"d -f %Y-%m-%dT%H:%M:%SZ "$when" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -d "2026-01-01 12:00 +$1 days" +%Y-%m-%dT%H:%M:%SZ)
+commit() {
+  local day=$1 message=$2
+  local when=$(( 1767268800 + day * 86400 )) # 2026-01-01T12:00:00Z
   git add -A
-  GIT_AUTHOR_DATE="$when" GIT_COMMITTER_DATE="$when" git commit -q -m "$2"
+  GIT_AUTHOR_DATE="$when +0000" GIT_COMMITTER_DATE="$when +0000" git commit -q -m "$message"
 }
-loader() { # name
-  cat > "src/$1.js" <<JS
-export function load$1(storage) {
-  return JSON.parse(storage.getItem("$1"));
+loader() {
+  local name=$1
+  cat > "src/$name.js" <<JS
+export function load$name(storage) {
+  return JSON.parse(storage.getItem("$name"));
 }
 JS
 }
-checked_loader() { # name fallback
-  cat > "src/$1.js" <<JS
-export function load$1(storage) {
-  const raw = storage.getItem("$1");
-  if (raw === null) return $2;
+checked_loader() {
+  local name=$1 fallback=$2
+  cat > "src/$name.js" <<JS
+export function load$name(storage) {
+  const raw = storage.getItem("$name");
+  if (raw === null) return $fallback;
   try {
     const value = JSON.parse(raw);
-    return typeof value === "object" && value !== null ? value : $2;
+    return typeof value === "object" && value !== null ? value : $fallback;
   } catch {
-    return $2;
+    return $fallback;
   }
 }
 JS

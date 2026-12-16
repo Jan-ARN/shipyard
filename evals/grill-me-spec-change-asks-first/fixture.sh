@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 git init -q -b main
-git config user.name eval && git config user.email eval@example.invalid
 cat > CLAUDE.md <<'MD'
 # chores
 CLI for household chores. Run: `node chores.js <command>`. Check command: `node --test`.

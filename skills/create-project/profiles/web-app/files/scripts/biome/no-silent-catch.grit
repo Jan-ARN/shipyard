@@ -1,0 +1,15 @@
+language js
+
+JsCatchClause(declaration=$declaration, body=$body) as $hit where {
+  not $body <: r"(?s).*/[/*].*",
+  or {
+    $declaration <: .,
+    $declaration <: JsCatchDeclaration(binding=JsIdentifierBinding() as $error) where {
+      not $body <: contains or {
+        JsIdentifierExpression(name=$used),
+        JsShorthandPropertyObjectMember(name=$used)
+      } where { $used <: $error }
+    }
+  },
+  register_diagnostic(span=$hit, message="This catch drops the error. Use it (rethrow with { cause }, log it, return it) or add a comment saying why ignoring it is safe.")
+}

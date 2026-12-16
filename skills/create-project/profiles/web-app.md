@@ -4,7 +4,7 @@ Reference project: the one at `REFERENCE_WEB_APP` in the shipyard config (`${XDG
 
 ## Stack
 
-React 19, Vite, Tailwind 4, zustand, zod; Hono on Cloudflare Workers with D1 (and a Durable Object only if the spec needs live push); vitest; Biome for lint only (no formatter); TypeScript strict with `noUncheckedIndexedAccess`.
+React 19, Vite, Tailwind 4, zustand, zod; Hono on Cloudflare Workers with D1 (and a Durable Object only if the spec needs live push); vitest; Playwright for browser tests; Biome for lint only (no formatter); TypeScript strict with `noUncheckedIndexedAccess`.
 
 ## Layout
 
@@ -21,14 +21,23 @@ worker/
   index.ts         Hono routes
   signed-token.ts  from files/, do not rewrite
   migrations/
+e2e/               Playwright tests, *.spec.ts
 public/_headers
 scripts/{check-exports.ts, biome/*.grit}
 ```
 
 ## Copy from `web-app/files/`
 
-- `tsconfig.json`, `biome.json`, `scripts/` (unused-export check and four Grit rules), `public/_headers` (CSP and security headers), `.github/workflows/check.yml` (SHAs are current as of Nov 2026; re-resolve if older than a few months), `worker/signed-token.ts` with its test.
+- `tsconfig.json`, `biome.json`, `scripts/` (unused-export check and five Grit rules), `public/_headers` (CSP and security headers), `.github/workflows/check.yml` (SHAs are current as of Nov 2026; re-resolve if older than a few months), `worker/signed-token.ts` with its test.
 - `package.json` scripts: `typecheck`, `lint` (`biome lint --error-on-warnings`), `check:exports`, `test`, `build`, and `check` chaining all of them. Copy the script names from the reference project, if there is one; install current versions that clear the 7-day guard.
+- `test:e2e` runs `playwright test`. It is not part of `check`, which stays fast. `@playwright/test` is a devDependency at a version that clears the 7-day guard. The browser is a separate download with no cooldown (`npx playwright install chromium`); ask the user before running it.
+
+## Test strictness
+
+- Vitest config, in `vitest.config.ts` or the `test` block of `vite.config.ts`: `test: { expect: { requireAssertions: true }, exclude: [...configDefaults.exclude, "e2e/**"] }`, with `configDefaults` from `vitest/config`. A test without an `expect` fails; `assert` and `.should` do not count.
+- `playwright.config.ts`: `testDir: "e2e"`, so Playwright does not pick up the vitest files. `webServer` starts the dev server (`command`, `url`, `reuseExistingServer: !process.env.CI`) and `use.baseURL` points at it.
+- `biome.json` sets `noFloatingPromises` to error. It is a nursery rule, so a Biome upgrade can change it; keep it on.
+- The Grit rules: no interpolated Tailwind classes, parse with zod instead of a type assertion, no `vi.mock` of our own modules, no `toBeDefined`/`toBeTruthy`/`toBeFalsy`, and no `catch` that drops the error without a comment saying why.
 
 ## Security defaults
 

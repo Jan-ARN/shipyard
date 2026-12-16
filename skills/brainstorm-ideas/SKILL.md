@@ -10,7 +10,7 @@ Two failure modes ruin agent brainstorms. Ideas come out generic (a note app, a 
 
 ## 1. Discover (kept away from the inventors)
 
-Spawn one `shipyard:idea-scout`. It returns a portrait of the user and a list of their existing projects. **Do not pass the portrait to makers or shapers.** You use it in step 4, and only there. The makers get only the text of `references/capabilities.md` (what the user can build), the banned list and the user's theme.
+Run `scout-sources.py` from this skill's folder and spawn one `shipyard:idea-scout` with its output. The script leaves out repos excluded in the shipyard config. The scout returns a portrait of the user and a list of their existing projects. **Do not pass the portrait to makers or shapers.** You use it in step 4, and only there. The makers get only the text of `references/capabilities.md` (what the user can build), the banned list and the user's theme.
 
 ## 2. Hunt and invent
 

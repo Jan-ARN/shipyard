@@ -26,5 +26,3 @@ Only when the mistake truly cannot be expressed as a lint rule (it is about inte
 3. Write the lint rule. Add its test with the original bad code as the failing case. Run it on the codebase, and fix or explicitly allow every existing hit. If no lint rule can express it, say why and write the comment instead.
 4. If the lesson applies to all of the user's projects, propose adding it to this plugin (`rules/craft.md`, a scaffold Grit rule, or a skill) and say which.
 5. Run the check command. Report: the mistake, the rule and its test (or why it is a comment), and the existing hits that were fixed.
-
-For a large batch of recurring mistakes across a codebase, pstack's `correct` skill does the same at scale.
